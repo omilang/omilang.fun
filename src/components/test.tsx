@@ -1,4 +1,6 @@
 import { useContext } from "react";
+import TerminalCommand from "./terminal-command";
+import { terminalTiming } from "./terminal-timing";
 import CodeWindowDots from "./code-window-dots";
 import SlideSection from "./slider/slide-section";
 import { motion } from "motion/react";
@@ -15,6 +17,8 @@ const details = {
     show: { opacity: 1, x: 0, y: 0, rotate: 0, filter: "blur(0px)" },
 };
 
+const timing = terminalTiming("omi test math.test.omi");
+
 export default function Test() {
   const { currentSlide } = useContext(SliderContext);
   const isActive = currentSlide === 4;
@@ -22,22 +26,22 @@ export default function Test() {
   return (
     <SlideSection index={4} className="bg-[#FFA448]">
         <motion.div
-            className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-10 sm:px-8 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0"
+            className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-6 sm:px-8 lg:gap-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0 compact-slide:flex-row compact-slide:gap-4 compact-slide:px-4"
             initial="hidden"
             animate={isActive ? "show" : "hidden"}
             transition={{ staggerChildren: 0.13 }}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
-                <h1 className="rounded-lg flex w-full flex-row items-center gap-3 bg-[#2d2b55] px-4 py-3 text-4xl text-[#FFA448] sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem]">
+                <h1 className="rounded-lg flex w-full flex-row items-center gap-3 bg-[#2d2b55] px-4 py-3 text-4xl text-[#FFA448] sm:text-5xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-4xl">
                     <motion.img
                         src="/icons/test.png"
                         alt=""
-                        className="h-12 w-12 sm:h-24 sm:w-24 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30"
+                        className="h-12 w-12 sm:h-16 sm:w-16 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30 compact-slide:size-12"
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
                     <span>Test</span>
                 </h1>
-                <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
+                <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-2xl lg:text-4xl xl:text-4xl 2xl:text-5xl compact-slide:text-base">
                     <TypewriterText
                         text="Autotests! They also come with Omi and are configured using .test.omi files"
                         active={isActive}
@@ -45,16 +49,16 @@ export default function Test() {
                 </p>
             </motion.div>
 
-                <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={details} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={details} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
-                    <h1 className="text-2xl font-bold sm:text-4xl">Example</h1>
-                    <code className="min-w-36 w-fit rounded-lg bg-[#b87635] px-4 p-1.5 text-center text-sm text-orange-100 sm:text-lg">
+                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Example</h1>
+                    <code className="min-w-36 w-fit rounded-lg bg-[#b87635] px-4 p-1.5 text-center text-sm text-orange-100 sm:text-lg compact-slide:min-w-0 compact-slide:text-xs">
                         .test.omi
                     </code>
                 </span>
 
-                <div className="flex max-h-[60dvh] w-full flex-col overflow-y-auto rounded-lg bg-[#2d2b55] text-xs sm:max-h-none sm:overflow-visible sm:text-lg lg:text-3xl">
-                    <CodeWindowDots />
+                <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] text-xs sm:text-base sm:leading-tight lg:text-[min(1.875rem,3.2dvh)] compact-slide:text-[clamp(11px,3dvh,16px)]">
+                    <CodeWindowDots className="max-lg:my-3 max-lg:pt-0 compact-slide:my-1 compact-slide:pt-0" />
 
                     <code className="px-4 text-white sm:px-6 lg:px-8">
                         <div>
@@ -100,36 +104,32 @@ export default function Test() {
                         </div>
                     </code>
 
-                    <div className="mt-4 rounded-b-lg bg-black/20 px-4 py-3 text-white sm:mt-6 sm:px-6 sm:py-4 lg:px-8">
-                        <p className="mb-2 text-sm sm:text-xl">Terminal</p>
-                        <code className="block wrap-anywhere text-xs sm:text-lg lg:text-2xl">
-                            <div>
-                                <span className="text-[#a3ffff]">$ omi </span>
-                                <span>test math.test.omi</span>
-                            </div>
-                            <div>
+                    <div className="mt-3 rounded-b-lg bg-black/20 px-4 py-2 text-white sm:px-6 lg:mt-6 lg:px-8 lg:py-4 compact-slide:mt-1 compact-slide:py-1">
+                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">Terminal</p>
+                        <code className="block wrap-anywhere lg:text-[min(1.5rem,2.6dvh)] compact-slide:text-[clamp(11px,3dvh,14px)]">
+                            <TerminalCommand timing={timing}>
                                 <span className="text-[#a3ffff]">Running tests: /home/script/math.test.omi</span>
-                            </div>
-                            <div>
-                                <span className="text-[#a3ffff]">[SUITE] </span>
-                                <span>Math</span>
-                            </div>
-                            <div className="ml-6">
-                                <span className="text-[#b1ff96]">[PASS] </span>
-                                <span>addition (0.001s)</span>
-                            </div>
-                            <div className="ml-6">
-                                <span className="text-[#b1ff96]">[PASS] </span>
-                                <span>subtraction (0.001s)</span>
-                            </div>
-                            <div className="mt-6">
-                                <span className="text-[#b1ff96]">Summary: 2 passed, 0 failed, 0 skipped (0.002s total)</span>
-                            </div>
+                                <span>
+                                    <span className="text-[#a3ffff]">[SUITE] </span>
+                                    <span>Math</span>
+                                </span>
+                                <span className="ml-6 block">
+                                    <span className="text-[#b1ff96]">[PASS] </span>
+                                    <span>addition (0.001s)</span>
+                                </span>
+                                <span className="ml-6 block">
+                                    <span className="text-[#b1ff96]">[PASS] </span>
+                                    <span>subtraction (0.001s)</span>
+                                </span>
+                                <span className="mt-3 block text-[#b1ff96] lg:mt-6 compact-slide:mt-1">
+                                    Summary: 2 passed, 0 failed, 0 skipped (0.002s total)
+                                </span>
+                            </TerminalCommand>
                         </code>
                     </div>
                 </div>
-                </motion.div>
-                </motion.div>
+            </motion.div>
+        </motion.div>
     </SlideSection>
   )
 }

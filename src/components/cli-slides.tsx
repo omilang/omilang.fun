@@ -1,6 +1,7 @@
 import { useContext, type ReactNode } from "react";
-import { CornerDownLeft } from "lucide-react";
-import { motion, steps, useReducedMotion } from "motion/react";
+import TerminalCommand from "./terminal-command";
+import { terminalTiming } from "./terminal-timing";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import CodeWindowDots from "./code-window-dots";
 import SlideSection from "./slider/slide-section";
@@ -80,7 +81,7 @@ function CommandSlide({ title, source, terminal }: CommandSlideProps) {
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Example</h2>
         <code className={cn("rounded-lg px-4 py-1.5 text-center text-sm sm:min-w-36 sm:text-lg compact-slide:min-w-0 compact-slide:px-2 compact-slide:text-xs", command.badge)}>
-          main.omi
+          .omi
         </code>
       </div>
       <div className="flex flex-col rounded-lg bg-[#2d2b55] text-sm text-white sm:text-lg lg:text-2xl xl:text-3xl compact-slide:text-[clamp(11px,1.9vw,16px)]">
@@ -109,11 +110,7 @@ function CommandSlide({ title, source, terminal }: CommandSlideProps) {
   );
 }
 
-const fmtCommand = "omi fmt main.omi";
-const typingStart = 0.55;
-const typingDuration = fmtCommand.length * 0.075;
-const enterStart = typingStart + typingDuration + 0.12;
-const formatStart = enterStart + 0.35;
+const fmt = terminalTiming("omi fmt main.omi");
 const formatDuration = 0.4;
 
 function Space({ count = 1 }: { count?: number }) {
@@ -122,70 +119,11 @@ function Space({ count = 1 }: { count?: number }) {
       className="inline-block overflow-clip align-bottom"
       variants={{
         hidden: { width: "0ch" },
-        show: { width: `${count}ch`, transition: { delay: formatStart, duration: formatDuration, ease } },
+        show: { width: `${count}ch`, transition: { delay: fmt.run, duration: formatDuration, ease } },
       }}
     >
       {" ".repeat(count)}
     </motion.span>
-  );
-}
-
-function FormatTerminal() {
-  return (
-    <>
-      <span className="flex items-center whitespace-pre">
-        <span className="text-[#a3ffff]">$ </span>
-        <motion.span
-          className="overflow-clip"
-          variants={{
-            hidden: { width: "0ch" },
-            show: {
-              width: `${fmtCommand.length}ch`,
-              transition: { delay: typingStart, duration: typingDuration, ease: steps(fmtCommand.length) },
-            },
-          }}
-        >
-          <span className="text-[#a3ffff]">{fmtCommand.slice(0, 3)}</span>{fmtCommand.slice(3)}
-        </motion.span>
-        <motion.span
-          aria-hidden="true"
-          className="h-[1em] w-0.5 bg-[#a3ffff]"
-          variants={{
-            hidden: { opacity: 1 },
-            show: { opacity: 0, transition: { delay: enterStart, duration: 0.05 } },
-          }}
-        />
-        <motion.span
-          aria-hidden="true"
-          className="ml-2 rounded border border-white/40 bg-white/10 px-1 text-[#a3ffff]"
-          variants={{
-            hidden: { opacity: 0 },
-            show: {
-              opacity: [0, 1, 1, 0],
-              scale: [1, 1, 0.8, 1],
-              y: [0, 0, 2, 0],
-              transition: { delay: enterStart, duration: formatStart - enterStart },
-            },
-          }}
-        >
-          <CornerDownLeft className="size-[1em]" />
-        </motion.span>
-      </span>
-      <motion.span
-        className="block"
-        variants={{
-          hidden: { opacity: 0 },
-          show: { opacity: 1, transition: { delay: formatStart + formatDuration, duration: 0.16 } },
-        }}
-      >
-        <span className="text-[#b1ff96]">Formatted: </span>main.omi
-        <span className="block whitespace-normal sm:text-[0.9em]">
-          Summary: <span className="whitespace-nowrap text-[#b1ff96]">1 formatted</span>,{" "}
-          <span className="whitespace-nowrap text-[#a3ffff]">0 unchanged</span>,{" "}
-          <span className="whitespace-nowrap text-[#b1ff96]">0 failed</span>
-        </span>
-      </motion.span>
-    </>
   );
 }
 
@@ -205,27 +143,23 @@ export function Fmt() {
           <span className="text-[#a3ffff]">println</span>(<span className="text-[#a3ffff]">square</span>(<span className="text-[#ff6892]">5</span>))
         </>
       }
-      terminal={<FormatTerminal />}
+      terminal={
+        <TerminalCommand timing={fmt} outputDelay={formatDuration}>
+          <span><span className="text-[#b1ff96]">Formatted: </span>main.omi</span>
+          <span className="block whitespace-normal sm:text-[0.9em]">
+            Summary: <span className="whitespace-nowrap text-[#b1ff96]">1 formatted</span>,{" "}
+            <span className="whitespace-nowrap text-[#a3ffff]">0 unchanged</span>,{" "}
+            <span className="whitespace-nowrap text-[#b1ff96]">0 failed</span>
+          </span>
+        </TerminalCommand>
+      }
     />
   );
 }
 
-function RunExample({ platform }: { platform: "Linux" | "Windows" }) {
-  const linux = platform === "Linux";
-
-  return (
-    <span className="flex items-center justify-between gap-2">
-      <span>
-        <span className="text-[#a3ffff]">{linux ? "$ " : "PS> "}</span>
-        {linux ? "./mytool" : ".\\mytool.exe"}
-        <span className="block text-[#b1ff96]">Hello from Omi!</span>
-      </span>
-      <span className="flex items-center gap-1.5 text-[0.85em] text-white/80">
-        {platform}
-      </span>
-    </span>
-  );
-}
+const build = terminalTiming("omi build main.omi -o mytool");
+const linux = terminalTiming("./mytool", build.run + 0.2);
+const windows = terminalTiming(".\\mytool.exe", linux.run + 0.35);
 
 export function Build() {
   return (
@@ -238,11 +172,15 @@ export function Build() {
       }
       terminal={
         <>
-          <span className="text-[#a3ffff]">$ omi </span>build main.omi <span className="text-[#ff6892]">-o</span> mytool
+          <TerminalCommand timing={build} />
           <span className="mt-1 block">
-            <RunExample platform="Linux" />
+            <TerminalCommand timing={linux} label="Linux">
+              <span className="text-[#b1ff96]">Hello from Omi!</span>
+            </TerminalCommand>
             <span className="my-1.5 block border-t border-white/20 compact-slide:my-1" />
-            <RunExample platform="Windows" />
+            <TerminalCommand timing={windows} prompt="PS> " label="Windows">
+              <span className="text-[#b1ff96]">Hello from Omi!</span>
+            </TerminalCommand>
           </span>
         </>
       }

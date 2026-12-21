@@ -1,5 +1,7 @@
 import { images } from "@/config/images";
 import Header from "./header";
+import TerminalCommand from "./terminal-command";
+import { terminalTiming } from "./terminal-timing";
 import CodeWindowDots from "./code-window-dots";
 import { ChevronDown, Copy } from "lucide-react";
 import { Button } from "./ui/button";
@@ -16,6 +18,8 @@ const heroItem = {
 };
 
 const cmd = "pip install omilang"
+
+const timing = terminalTiming("omi run request.omi");
 
 export default function Main() {
   const { currentSlide } = useContext(SliderContext);
@@ -96,14 +100,14 @@ export default function Main() {
   return (
     <SlideSection index={0} className="bg-[#271B4C]" animateOnMount>
         <Header/>
-          <div className="flex h-screen flex-col items-start justify-center gap-10 px-4 pt-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:pt-10">
+          <div className="flex h-dvh flex-col items-start justify-center gap-5 px-4 pt-24 pb-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:pt-10 lg:pb-0 compact-slide:flex-row compact-slide:items-center compact-slide:gap-4 compact-slide:px-4 compact-slide:pt-24 compact-slide:pb-12">
             <motion.section
-                className="w-full max-w-3xl text-left lg:max-w-4xl"
+                className="w-full min-w-0 max-w-3xl text-left lg:max-w-4xl"
                 initial="hidden"
                 animate="show"
                 transition={{ staggerChildren: 0.12, delayChildren: 0.12 }}
             >
-                <motion.h1 className="text-white text-5xl md:text-6xl 2xl:text-8xl leading-snug" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
+                <motion.h1 className="text-white text-[min(12vw,6.2dvh)] sm:text-5xl lg:text-6xl 2xl:text-8xl leading-snug compact-slide:text-[min(5vw,9dvh)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                     <span className="block">
                         Type, test
                     </span>
@@ -112,17 +116,17 @@ export default function Main() {
                     </span>
                     <span className="flex items-center">
                         <span className="inline">with</span>
-                        <img src={images.LOGO} alt="Omi Logo" className="inline-block align-baseline h-11 md:h-16 ml-3 md:ml-6"/>
+                        <img src={images.LOGO} alt="Omi Logo" className="inline-block align-baseline h-11 md:h-16 ml-3 md:ml-6 compact-slide:ml-3 compact-slide:h-9"/>
                     </span>
                 </motion.h1>
 
-                <motion.p className="text-[#5AD27A] text-lg md:text-2xl 2xl:text-3xl flex items-center mt-4" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
+                <motion.p className="text-[#5AD27A] text-base md:text-2xl 2xl:text-3xl flex items-center mt-3 compact-slide:text-[min(2vw,16px)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                     »I'm writing in Omi, btw <img src={images.ICONS.ZEVAET} alt="" className="w-6 md:w-8 h-6 md:h-8 ml-2"/>« 
                 </motion.p>
 
-                <motion.div className="mt-8 flex items-start gap-4 mr-0 lg:mr-3" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
-                  <div className="flex w-full max-w-2xl flex-row items-start gap-4  sm:items-center">
-                        <div className="bg-[#2d2b55] text-white text-sm md:text-xl flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
+                <motion.div className="mt-4 lg:mt-8 compact-slide:mt-3" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
+                  <div className="flex w-full max-w-2xl items-center gap-2 sm:gap-4 compact-slide:gap-2">
+                        <div className="bg-[#2d2b55] min-w-0 text-white text-sm md:text-xl compact-slide:text-[min(1.7vw,14px)] compact-slide:p-2 flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
                             <code className="truncate">
                                 <span className="text-[#9effff]">$ pip </span>
                                 install omilang
@@ -130,7 +134,7 @@ export default function Main() {
                             <Copy className="text-[#9effff] hover:scale-110 duration-300 ml-2 md:ml-4 w-4 md:w-5 h-4 md:h-5" onClick={handleCopy}/>
                         </div>
                         <a href={links.DOCS}>
-                            <Button variant={"secondary"} className="p-4 md:p-6 px-8 text-lg">
+                            <Button variant={"secondary"} className="px-3 text-sm sm:p-4 md:p-6 md:px-8 sm:text-lg compact-slide:p-2 compact-slide:text-sm">
                                 Docs
                             </Button>
                         </a>
@@ -139,53 +143,53 @@ export default function Main() {
             </motion.section>
 
             <motion.div
-                className="flex min-h-64 w-full max-w-200 flex-col rounded-lg bg-[#2d2b55] pb-5 text-sm md:min-h-92 md:text-2xl 2xl:min-h-100 2xl:text-3xl"
+                className="flex min-h-52 w-full min-w-0 max-w-200 flex-col rounded-lg bg-[#2d2b55] pb-5 text-sm md:min-h-80 md:text-xl lg:min-h-92 lg:text-2xl 2xl:min-h-100 2xl:text-3xl compact-slide:min-h-0 compact-slide:text-[min(2vw,4dvh)] compact-slide:pb-3"
                 initial={{ opacity: 0, x: 24, scale: 0.99, filter: "blur(6px)" }}
                 animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
             >
-                <CodeWindowDots />
+                <CodeWindowDots className="max-lg:my-3 max-lg:pt-0 compact-slide:my-2 compact-slide:pt-0" />
 
-                <code className="my-auto flex flex-col px-4 text-white md:px-8">
-                    <div>
-                        <span className="text-[#a3ffff]">$ omi </span>
-                        <span>run request.omi</span>
-                    </div>
-                    <div>
+                <motion.code
+                    className="my-auto flex flex-col px-4 text-white md:px-8 compact-slide:px-3"
+                    initial="hidden"
+                    animate={currentSlide === 0 ? "show" : "hidden"}
+                >
+                    <TerminalCommand timing={timing}>
                         <span>{"{"}</span>
-                        <div className="ml-6">
+                        <span className="ml-6 block">
                             <span className="text-[#b1ff96]">"userId"</span>
                             <span>: </span>
                             <span className="text-[#ff6892]">1</span>
                             <span>,</span>
-                        </div>
-                        <div className="ml-6">
+                        </span>
+                        <span className="ml-6 block">
                             <span className="text-[#b1ff96]">"id"</span>
                             <span>: </span>
                             <span className="text-[#ff6892]">1</span>
                             <span>,</span>
-                        </div>
-                        <div className="ml-6">
+                        </span>
+                        <span className="ml-6 block">
                             <span className="text-[#b1ff96]">"title"</span>
                             <span>: </span>
                             <span className="text-[#b1ff96]">"deletus aut autem"</span>
                             <span>,</span>
-                        </div>
-                        <div className="ml-6">
+                        </span>
+                        <span className="ml-6 block">
                             <span className="text-[#b1ff96]">"completed"</span>
                             <span>: </span>
                             <span>true</span>
                             <span>,</span>
-                        </div>
+                        </span>
                         <span>{"}"}</span>
-                    </div>
-                </code>
+                    </TerminalCommand>
+                </motion.code>
             </motion.div>
           </div>
 
         <div className="flex justify-center">
           <motion.div 
-            className="bg-white rounded-lg relative -top-20 flex justify-center w-30 items-center p-1 animate-bounce"
+            className="bg-white rounded-lg relative -top-12 lg:-top-20 compact-slide:-top-10 flex justify-center w-30 items-center p-1 animate-bounce"
             initial={{ opacity: 0 }}
             animate={{ opacity: showScroll && !hasScrolled ? 1 : 0 }}
             transition={{ duration: 0.3 }}
