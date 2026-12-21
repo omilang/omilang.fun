@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import SlideSection from "./slider/slide-section";
 import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
+import TypewriterText from "./slider/typewriter-text";
 import { links } from "@/config/links";
 import { images } from "@/config/images";
 
@@ -33,7 +34,10 @@ export default function VSCode() {
                     Using VS Code?
                 </h1>
                 <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-5xl">
-                    Download our extension for convenient work!
+                    <TypewriterText
+                        text="Download our extension for convenient work!"
+                        active={isActive}
+                    />
                 </p>
                 <motion.a href={links.EXTENSION} initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={isActive ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.98 }} transition={{ duration: 0.32, delay: 0.12 }} className="mt-6 block">
                     <Button className="bg-[#4353a5] px-10 py-4 text-lg hover:bg-[#4b5ebb] sm:px-18 sm:py-6 sm:text-2xl">

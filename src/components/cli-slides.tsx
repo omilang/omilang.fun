@@ -221,7 +221,6 @@ function RunExample({ platform }: { platform: "Linux" | "Windows" }) {
         <span className="block text-[#b1ff96]">Hello from Omi!</span>
       </span>
       <span className="flex items-center gap-1.5 text-[0.85em] text-white/80">
-        <img src={`/icons/${platform.toLowerCase()}.svg`} alt="" className="size-[1.4em]" />
         {platform}
       </span>
     </span>
