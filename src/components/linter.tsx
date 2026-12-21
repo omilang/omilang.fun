@@ -16,10 +16,10 @@ const panels = {
 
 export default function Linter() {
   const { currentSlide } = useContext(SliderContext);
-  const isActive = currentSlide === 4;
+  const isActive = currentSlide === 3;
 
   return (
-    <SlideSection index={4} className="bg-[#D9D9D9]">
+    <SlideSection index={3} className="bg-[#D9D9D9]">
         <motion.div
             className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-10 sm:px-8 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0"
             initial="hidden"
