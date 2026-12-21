@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="216" viewBox="-4 -4 108 108">
+  <title>omi fmt</title>
+  <g fill="#16B1B6">
+    <path stroke="#16B1B6" stroke-width="4" stroke-linejoin="round" d="
+      M50 2H98V26H84V16H50A34 34 0 0 0 25.917 26H8.431A48 48 0 0 1 50 2Z
+      M2.851 41H17.213A34 34 0 0 0 17.213 59H2.851A48 48 0 0 1 2.851 41Z
+      M84 41H98V50A48 48 0 0 1 97.149 59H82.787A34 34 0 0 0 84 50Z
+      M8.431 74H25.917A34 34 0 0 0 74.083 74H91.569A48 48 0 0 1 8.431 74Z"/>
+    <path d="M96 0H100V4H96Z"/>
+  </g>
+  <circle cx="50" cy="50" r="13" fill="#5AD27A"/>
+</svg>
