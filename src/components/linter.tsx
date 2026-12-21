@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import CodeWindowDots from "./code-window-dots";
 import SlideSection from "./slider/slide-section";
 import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
@@ -27,7 +28,7 @@ export default function Linter() {
             transition={{ staggerChildren: 0.14, delayChildren: 0.02 }}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={intro} transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}>
-                <h1 className="flex flex-row items-center gap-3 bg-[#2d2b55] px-4 py-4 text-5xl text-white sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem]">
+                <h1 className="rounded-lg flex flex-row items-center gap-3 bg-[#2d2b55] px-4 py-4 text-5xl text-white sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem]">
                     <motion.img
                         src="/icons/config.png"
                         alt=""
@@ -49,18 +50,14 @@ export default function Linter() {
             <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={panels} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
                     <h1 className="text-2xl font-bold sm:text-4xl">Config</h1>
-                    <code className="min-w-31 w-fit rounded-3xl border-2 border-zinc-600 bg-zinc-800/70 px-4 p-1.5 text-center text-sm text-zinc-200 sm:text-lg">
-                        <TypewriterText text=".omilint" active={isActive} />
+                    <code className="min-w-31 w-fit rounded-lg bg-zinc-800/70 px-4 p-1.5 text-center text-sm text-zinc-200 sm:text-lg">
+                        .omilint
                     </code>
                 </span>
-                <div className="shadow-[0px_10px_20px_0px_rgba(0,0,0,0.5)] flex w-full flex-col justify-center rounded-2xl bg-[#2d2b55] px-4 py-6 text-sm sm:px-6 sm:py-8 sm:text-lg lg:px-8 lg:text-3xl">
-                    <div className="mb-6 flex gap-3">
-                        <span className="bg-red-400 rounded-full w-5 h-5 inline-block"/>
-                        <span className="bg-yellow-400 rounded-full w-5 h-5 inline-block"/>
-                        <span className="bg-green-400 rounded-full w-5 h-5 inline-block"/>
-                    </div>
+                <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] pb-6 text-sm sm:pb-8 sm:text-lg lg:text-3xl">
+                    <CodeWindowDots />
 
-                    <code className="text-white">
+                    <code className="px-4 text-white sm:px-6 lg:px-8">
                         <div>
                             <span>{"["}</span>
                             <span className="text-[#b1ff96]">general</span>
@@ -88,17 +85,15 @@ export default function Linter() {
                         </div>
                     </code>
 
-                    <div className="mt-6 rounded-xl bg-black/20 p-2 text-white">
-                        <p className="text-lg sm:text-xl">Terminal</p>
-                        <hr className="my-2"/>
+                    <div className="mt-6 rounded-lg bg-black/20 p-2 text-white">
+                        <p className="mb-2 text-lg sm:text-xl">Terminal</p>
                         <code className="text-sm sm:text-lg lg:text-2xl">
                             <div>
                                 <span className="text-[#a3ffff]">$ omi </span>
-                                <span>run math.omi </span>
-                                <span className="text-[#a3ffff]">--lint</span>
+                                <span>lint example.omi</span>
                             </div>
                             <div>
-                                <span className="text-[#b1ff96]">✓ No lint issues found.</span>
+                                <span className="text-[#b1ff96]">No lint issues found.</span>
                             </div>
                         </code>
                     </div>

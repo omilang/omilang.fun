@@ -1,5 +1,6 @@
 import { images } from "@/config/images";
 import Header from "./header";
+import CodeWindowDots from "./code-window-dots";
 import { ChevronDown, Copy } from "lucide-react";
 import { Button } from "./ui/button";
 import SlideSection from "./slider/slide-section";
@@ -121,7 +122,7 @@ export default function Main() {
 
                 <motion.div className="mt-8 flex items-start gap-4 mr-0 lg:mr-3" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                   <div className="flex w-full max-w-2xl flex-row items-start gap-4  sm:items-center">
-                        <div className="bg-[#2d2b55] text-white text-sm md:text-xl flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-xl max-w-96 w-full">
+                        <div className="bg-[#2d2b55] text-white text-sm md:text-xl flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
                             <code className="truncate">
                                 <span className="text-[#9effff]">$ pip </span>
                                 install omilang
@@ -129,7 +130,7 @@ export default function Main() {
                             <Copy className="text-[#9effff] hover:scale-110 duration-300 ml-2 md:ml-4 w-4 md:w-5 h-4 md:h-5" onClick={handleCopy}/>
                         </div>
                         <a href={links.DOCS}>
-                            <Button variant={"secondary"} className="p-4 md:p-6 px-8 rounded-xl text-lg">
+                            <Button variant={"secondary"} className="p-4 md:p-6 px-8 text-lg">
                                 Docs
                             </Button>
                         </a>
@@ -138,25 +139,17 @@ export default function Main() {
             </motion.section>
 
             <motion.div
-                className="shadow-[0px_10px_20px_0px_rgba(0,0,0,0.25)] bg-[#2d2b55] w-full max-w-200 h-64 md:h-92 2xl:h-100 text-sm md:text-2xl 2xl:text-3xl px-4 md:px-8 rounded-2xl flex justify-center flex-col"
+                className="flex min-h-64 w-full max-w-200 flex-col rounded-lg bg-[#2d2b55] pb-5 text-sm md:min-h-92 md:text-2xl 2xl:min-h-100 2xl:text-3xl"
                 initial={{ opacity: 0, x: 24, scale: 0.99, filter: "blur(6px)" }}
                 animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
             >
-                <div className="flex gap-3 mb-4 sm:mb-8">
-                    <span className="bg-red-400 rounded-full w-5 h-5 inline-block"/>
-                    <span className="bg-yellow-400 rounded-full w-5 h-5 inline-block"/>
-                    <span className="bg-green-400 rounded-full w-5 h-5 inline-block"/>
-                </div>
+                <CodeWindowDots />
 
-                <code className="text-white flex flex-col">
+                <code className="my-auto flex flex-col px-4 text-white md:px-8">
                     <div>
                         <span className="text-[#a3ffff]">$ omi </span>
-                        <span>run request.omi </span>
-                        <span className="text-[#a3ffff]">--lint</span>
-                    </div>
-                    <div>
-                        <span className="text-[#b1ff96]">✓ No lint issues found.</span>
+                        <span>run request.omi</span>
                     </div>
                     <div>
                         <span>{"{"}</span>
@@ -192,7 +185,7 @@ export default function Main() {
 
         <div className="flex justify-center">
           <motion.div 
-            className="bg-white rounded-full relative -top-20 flex justify-center w-30 items-center p-1 animate-bounce"
+            className="bg-white rounded-lg relative -top-20 flex justify-center w-30 items-center p-1 animate-bounce"
             initial={{ opacity: 0 }}
             animate={{ opacity: showScroll && !hasScrolled ? 1 : 0 }}
             transition={{ duration: 0.3 }}
