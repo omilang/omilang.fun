@@ -142,3 +142,9 @@ body {
     @apply font-sans;
     }
 }
+
+@custom-variant compact-slide {
+    @media (34rem <= width < 64rem) and (height < 51rem), (width >= 64rem) and (height < 37rem) {
+        @slot;
+    }
+}

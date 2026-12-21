@@ -1,3 +1,4 @@
+import { Fmt, Build } from "./components/cli-slides";
 import Footer from "./components/footer";
 import Linter from "./components/linter";
 import Main from "./components/main";
@@ -10,12 +11,14 @@ import SliderContainer from "./components/slider/slider-container";
 
 export default function App() {
   return (
-    <SliderContainer totalSlides={8}>
+    <SliderContainer totalSlides={10}>
       <Main/>
       <Syntax/>
       <Typed/>
       <Linter/>
       <Test/>
+      <Fmt/>
+      <Build/>
       <Python/>
       <VSCode/>
       <Footer/>
