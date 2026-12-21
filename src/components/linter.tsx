@@ -54,7 +54,7 @@ export default function Linter() {
                         .omilint
                     </code>
                 </span>
-                <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] pb-6 text-sm sm:pb-8 sm:text-lg lg:text-3xl">
+                <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] text-sm sm:text-lg lg:text-3xl">
                     <CodeWindowDots />
 
                     <code className="px-4 text-white sm:px-6 lg:px-8">
@@ -85,9 +85,9 @@ export default function Linter() {
                         </div>
                     </code>
 
-                    <div className="mt-6 rounded-lg bg-black/20 p-2 text-white">
-                        <p className="mb-2 text-lg sm:text-xl">Terminal</p>
-                        <code className="text-sm sm:text-lg lg:text-2xl">
+                    <div className="mt-4 rounded-b-lg bg-black/20 px-4 py-3 text-white sm:mt-6 sm:px-6 sm:py-4 lg:px-8">
+                        <p className="mb-2 text-sm sm:text-xl">Terminal</p>
+                        <code className="block wrap-anywhere text-sm sm:text-lg lg:text-2xl">
                             <div>
                                 <span className="text-[#a3ffff]">$ omi </span>
                                 <span>lint example.omi</span>

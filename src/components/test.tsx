@@ -53,7 +53,7 @@ export default function Test() {
                     </code>
                 </span>
 
-                <div className="flex max-h-[60dvh] w-full flex-col overflow-y-auto rounded-lg bg-[#2d2b55] pb-5 text-xs sm:max-h-none sm:overflow-visible sm:pb-8 sm:text-lg lg:text-3xl">
+                <div className="flex max-h-[60dvh] w-full flex-col overflow-y-auto rounded-lg bg-[#2d2b55] text-xs sm:max-h-none sm:overflow-visible sm:text-lg lg:text-3xl">
                     <CodeWindowDots />
 
                     <code className="px-4 text-white sm:px-6 lg:px-8">
@@ -100,9 +100,9 @@ export default function Test() {
                         </div>
                     </code>
 
-                    <div className="mt-4 rounded-lg bg-black/20 p-2 text-white sm:mt-6">
+                    <div className="mt-4 rounded-b-lg bg-black/20 px-4 py-3 text-white sm:mt-6 sm:px-6 sm:py-4 lg:px-8">
                         <p className="mb-2 text-sm sm:text-xl">Terminal</p>
-                        <code className="text-xs sm:text-lg lg:text-2xl">
+                        <code className="block wrap-anywhere text-xs sm:text-lg lg:text-2xl">
                             <div>
                                 <span className="text-[#a3ffff]">$ omi </span>
                                 <span>test math.test.omi</span>
