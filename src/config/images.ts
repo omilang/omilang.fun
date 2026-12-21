@@ -8,6 +8,6 @@ export const images = {
         ZEVAET: "/icons/zevaet.png",
     },
     IMAGE: {
-        VSCODE: "/image/vscode.png"
+        VSCODE: "/image/vscode.svg"
     }
 }
