@@ -9,6 +9,7 @@ createRoot(document.getElementById('root')!).render(
     <Toaster
       position="bottom-center"
       reverseOrder={false}
+      toastOptions={{ style: { borderRadius: 'var(--radius)', boxShadow: 'none' } }}
     />
     <App />
   </StrictMode>,
