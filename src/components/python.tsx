@@ -5,11 +5,6 @@ import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
 
-const titlePrefix = "omi:";
-const titleStart = "pyt";
-const titleEnd = "hon";
-const description = "Import Python modules and call their functions from Omi.";
-
 const preview = {
   hidden: { opacity: 0, x: -26, y: 10, rotate: -1.2, filter: "blur(6px)" },
   show: { opacity: 1, x: 0, y: 0, rotate: 0, filter: "blur(0px)" },
@@ -84,13 +79,13 @@ export default function Python() {
 
             <motion.div className="w-full max-w-3xl text-white lg:max-w-5xl lg:text-right" variants={content} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
               <h1 className="rounded-lg bg-[#282C34] px-4 py-4 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[6rem] 2xl:text-[8rem]">
-                    <span className="text-[#98C379]">{titlePrefix}</span>
-                    <span className="text-[#5E84CD]">{titleStart}</span>
-                    <span className="text-[#F0E16B]">{titleEnd}</span>
+                    <span className="text-[#98C379]">omi:</span>
+                    <span className="text-[#5E84CD]">pyt</span>
+                    <span className="text-[#F0E16B]">hon</span>
                 </h1>
               <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
                     <TypewriterText
-                      text={description}
+                      text="Import Python modules and call their functions from Omi."
                       active={isActive}
                     />
                 </p>

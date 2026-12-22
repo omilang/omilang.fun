@@ -5,12 +5,6 @@ import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
 
-const title = "Syntax";
-const description = "The language has incorporated pieces from everything possible, from Basic to C++";
-const exampleLabel = "Example";
-const fileExtension = ".omi";
-const exampleComment = "// Factorial from 1 to 6";
-
 const headline = {
     hidden: { opacity: 0, x: -36, y: 8, rotate: -1, filter: "blur(6px)" },
     show: { opacity: 1, x: 0, y: 0, rotate: 0, filter: "blur(0px)" },
@@ -34,11 +28,11 @@ export default function Syntax() {
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={headline} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
                 <h1 className="rounded-lg bg-[#2d2b55] px-4 py-3 text-4xl text-white sm:px-6 sm:py-6 sm:text-7xl lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
-                    <span className="text-[#9EFFFF]">{title}</span>()
+                    <span className="text-[#9EFFFF]">Syntax</span>()
                 </h1>
                 <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
                     <TypewriterText
-                        text={description}
+                        text="The language has incorporated pieces from everything possible, from Basic to C++"
                         active={isActive}
                     />
                 </p>
@@ -46,8 +40,8 @@ export default function Syntax() {
 
             <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={codePreview} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
-                    <h1 className="text-2xl font-bold sm:text-4xl">{exampleLabel}</h1>
-                    <code className="w-fit rounded-lg bg-[#224041]/80 px-4 p-1.5 text-sm text-green-200 sm:text-lg">{fileExtension}</code>
+                    <h1 className="text-2xl font-bold sm:text-4xl">Example</h1>
+                    <code className="w-fit rounded-lg bg-[#224041]/80 px-4 p-1.5 text-sm text-green-200 sm:text-lg">.omi</code>
                 </span>
                 <div
                     className="flex max-h-[52dvh] w-full flex-col overflow-y-auto rounded-lg bg-[#2d2b55] pb-5 text-xs sm:max-h-none sm:overflow-visible sm:pb-8 sm:text-lg lg:text-3xl"
@@ -91,7 +85,7 @@ export default function Syntax() {
                             
                         <div className="mt-6">
                             <span className="opacity-50">
-                                {exampleComment}
+                                // Factorial from 1 to 6
                             </span>
                         </div>
                         <div>

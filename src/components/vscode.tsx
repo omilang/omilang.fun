@@ -7,10 +7,6 @@ import TypewriterText from "./slider/typewriter-text";
 import { links } from "@/config/links";
 import { images } from "@/config/images";
 
-const title = "Using VS Code?";
-const description = "Download our extension for convenient work!";
-const extensionLabel = "Get extension";
-
 const content = {
     hidden: { opacity: 0, x: -24, y: 12, filter: "blur(6px)" },
     show: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" },
@@ -35,17 +31,17 @@ export default function VSCode() {
         >
             <motion.div className="w-full max-w-3xl text-white lg:max-w-2xl lg:text-left" variants={content} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
                 <h1 className="rounded-lg py-4 text-5xl sm:text-7xl lg:px-0 lg:py-6 lg:text-8xl bg-[#4353a5] px-2">
-                    {title}
+                    Using VS Code?
                 </h1>
                 <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-5xl">
                     <TypewriterText
-                        text={description}
+                        text="Download our extension for convenient work!"
                         active={isActive}
                     />
                 </p>
                 <motion.a href={links.EXTENSION} initial={{ opacity: 0, y: 10, scale: 0.98 }} animate={isActive ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.98 }} transition={{ duration: 0.32, delay: 0.12 }} className="mt-6 block">
                     <Button className="bg-[#4353a5] px-10 py-4 text-lg hover:bg-[#4b5ebb] sm:px-18 sm:py-6 sm:text-2xl">
-                        {extensionLabel}
+                        Get extension
                     </Button>
                 </motion.a>
             </motion.div>

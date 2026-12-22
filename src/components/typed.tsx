@@ -4,9 +4,6 @@ import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
 
-const title = "typed";
-const description = "Declare types for variables, function parameters, and return values.";
-
 const preview = {
   hidden: { opacity: 0, x: -34, scale: 0.96, rotate: -1.2, filter: "blur(6px)" },
   show: { opacity: 1, x: 0, scale: 1, rotate: 0, filter: "blur(0px)" },
@@ -17,9 +14,7 @@ const content = {
   show: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" },
 };
 
-const signature = "num: int";
-
-function TypedSignature({ active }: { active: boolean }) {
+function TypedSignature({ active, signature }: { active: boolean; signature: string }) {
   const [visibleLength, setVisibleLength] = useState(0);
 
   useEffect(() => {
@@ -38,11 +33,11 @@ function TypedSignature({ active }: { active: boolean }) {
     }, visibleLength === 0 ? 140 : 85);
 
     return () => window.clearTimeout(timeout);
-  }, [active, visibleLength]);
+  }, [active, signature, visibleLength]);
 
   const renderedChars = useMemo(
     () => signature.slice(0, visibleLength).split(""),
-    [visibleLength],
+    [signature, visibleLength],
   );
 
   return (
@@ -98,7 +93,7 @@ export default function Typed() {
                 <div className="rounded-lg bg-white/15 inline-flex">
                   <span className="text-white/50 mr-8 sm:mr-6 2xl:mr-12">56</span>
                   <span>
-                    <TypedSignature active={isActive} />
+                    <TypedSignature active={isActive} signature="num: int" />
                   </span>
                 </div>
                 <div>
@@ -110,11 +105,11 @@ export default function Typed() {
           <motion.div className="w-full max-w-3xl text-white lg:max-w-5xl lg:text-right" variants={content} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
             <h1 className="rounded-lg bg-[#16191d] px-4 py-4 text-5xl sm:text-7xl lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
               <span className="text-[#ff6892]">: </span>
-              <span className="text-[#a3ffff]">{title}</span>
+              <span className="text-[#a3ffff]">typed</span>
             </h1>
             <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
               <TypewriterText
-                text={description}
+                text="Declare types for variables, function parameters, and return values."
                 active={isActive}
               />
             </p>

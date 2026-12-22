@@ -8,13 +8,6 @@ import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
 
-const title = "Linter";
-const description = "Omi has a built-in linter to maintain a consistent code style";
-const configLabel = "Config";
-const fileExtension = ".omilint";
-const terminalLabel = "Terminal";
-const lintResult = "No lint issues found.";
-
 const intro = {
     hidden: { opacity: 0, x: -24, y: 10, scale: 0.985, filter: "blur(5px)" },
     show: { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" },
@@ -48,11 +41,11 @@ export default function Linter() {
                         animate={isActive ? { rotate: 180 } : { rotate: 0 }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
-                    <span className="text-[#d9d9d9]">{title}</span>
+                    <span className="text-[#d9d9d9]">Linter</span>
                 </h1>
                 <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl compact-slide:text-base">
                     <TypewriterText
-                        text={description}
+                        text="Omi has a built-in linter to maintain a consistent code style"
                         active={isActive}
                     />
                 </p>
@@ -60,9 +53,9 @@ export default function Linter() {
 
             <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={panels} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
-                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">{configLabel}</h1>
+                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Config</h1>
                     <code className="min-w-31 w-fit rounded-lg bg-zinc-800/70 px-4 p-1.5 text-center text-sm text-zinc-200 sm:text-lg compact-slide:min-w-0 compact-slide:text-xs">
-                        {fileExtension}
+                        .omilint
                     </code>
                 </span>
                 <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] text-sm sm:text-lg lg:text-3xl compact-slide:text-[clamp(11px,3.8dvh,16px)]">
@@ -97,10 +90,10 @@ export default function Linter() {
                     </code>
 
                     <div className="mt-4 rounded-b-lg bg-black/20 px-4 py-3 text-white sm:mt-6 sm:px-6 sm:py-4 lg:px-8 compact-slide:mt-2 compact-slide:py-2">
-                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">{terminalLabel}</p>
+                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">Terminal</p>
                         <code className="block wrap-anywhere text-sm sm:text-lg lg:text-2xl compact-slide:text-[clamp(11px,3.8dvh,14px)]">
                             <TerminalCommand timing={timing}>
-                                <span className="text-[#b1ff96]">{lintResult}</span>
+                                <span className="text-[#b1ff96]">No lint issues found.</span>
                             </TerminalCommand>
                         </code>
                     </div>
