@@ -1,4 +1,5 @@
-import { Fmt, Build } from "./components/cli-slides";
+import Builder from "./components/builder";
+import Fmt from "./components/fmt";
 import Footer from "./components/footer";
 import Linter from "./components/linter";
 import Main from "./components/main";
@@ -18,7 +19,7 @@ export default function App() {
       <Linter/>
       <Test/>
       <Fmt/>
-      <Build/>
+      <Builder/>
       <Python/>
       <VSCode/>
       <Footer/>
