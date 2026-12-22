@@ -58,7 +58,7 @@ export default function Test() {
                 </span>
 
                 <div className="flex w-full flex-col rounded-lg bg-[#2d2b55] text-xs sm:text-base sm:leading-tight lg:text-[min(1.875rem,3.2dvh)] compact-slide:text-[clamp(11px,3dvh,16px)]">
-                    <CodeWindowDots className="max-lg:my-3 max-lg:pt-0 compact-slide:my-1 compact-slide:pt-0" />
+                    <CodeWindowDots className="compact-slide:my-1 compact-slide:pt-0" />
 
                     <code className="px-4 text-white sm:px-6 lg:px-8">
                         <div>

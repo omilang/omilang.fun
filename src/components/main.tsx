@@ -155,7 +155,7 @@ export default function Main() {
                 animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
-                <CodeWindowDots className="max-lg:my-3 max-lg:pt-0 compact-slide:my-2 compact-slide:pt-0" />
+                <CodeWindowDots className="compact-slide:my-2 compact-slide:pt-0" />
 
                 <motion.code
                     className="my-auto flex flex-col px-4 text-white md:px-8 compact-slide:px-3"
