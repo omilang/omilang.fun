@@ -44,7 +44,6 @@ export default function Builder() {
             className="flex h-dvh flex-col items-center justify-center gap-5 px-4 sm:gap-10 sm:px-8 lg:flex-row lg:justify-between lg:px-12 compact-slide:flex-row compact-slide:gap-4 compact-slide:px-4"
             initial={reducedMotion ? false : "hidden"}
             animate={isActive || reducedMotion ? "show" : "hidden"}
-            transition={{ staggerChildren: 0.13 }}
         >
             <motion.div className="w-full min-w-0 max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease }}>
                 <h1 className="flex items-center gap-3 rounded-lg bg-[#2d2b55] px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-[#F56B60]">
@@ -65,7 +64,7 @@ export default function Builder() {
                 </p>
             </motion.div>
 
-            <motion.div className="w-full min-w-0 max-w-4xl xl:max-w-5xl" variants={preview} transition={{ duration: 0.44, ease }}>
+            <motion.div className="w-full min-w-0 max-w-4xl xl:max-w-5xl" variants={preview} transition={{ duration: 0.24, ease }}>
                 <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">{exampleLabel}</h2>
                     <code className="rounded-lg px-4 py-1.5 text-center text-sm sm:min-w-14 sm:text-lg compact-slide:min-w-0 compact-slide:px-2 compact-slide:text-xs bg-[#a73e37] text-red-100">

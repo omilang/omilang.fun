@@ -37,7 +37,6 @@ export default function Linter() {
             className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-10 sm:px-8 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0 compact-slide:flex-row compact-slide:gap-4 compact-slide:px-4 compact-slide:py-0"
             initial="hidden"
             animate={isActive ? "show" : "hidden"}
-            transition={{ staggerChildren: 0.14, delayChildren: 0.02 }}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={intro} transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}>
                 <h1 className="rounded-lg flex flex-row items-center gap-3 bg-[#2d2b55] px-4 py-4 text-5xl text-white sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-[min(4.5vw,36px)] compact-slide:py-2">
@@ -59,7 +58,7 @@ export default function Linter() {
                 </p>
             </motion.div>
 
-            <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={panels} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={panels} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
                     <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">{configLabel}</h1>
                     <code className="min-w-31 w-fit rounded-lg bg-zinc-800/70 px-4 p-1.5 text-center text-sm text-zinc-200 sm:text-lg compact-slide:min-w-0 compact-slide:text-xs">

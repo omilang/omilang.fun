@@ -167,7 +167,7 @@ export default function Main() {
                 className="flex min-h-52 w-full min-w-0 max-w-200 flex-col rounded-lg bg-[#2d2b55] pb-5 text-sm md:min-h-80 md:text-xl lg:min-h-92 lg:text-2xl 2xl:min-h-100 2xl:text-3xl compact-slide:min-h-0 compact-slide:text-[min(2vw,4dvh)] compact-slide:pb-3"
                 initial={{ opacity: 0, x: 24, scale: 0.99, filter: "blur(6px)" }}
                 animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
             >
                 <CodeWindowDots className="max-lg:my-3 max-lg:pt-0 compact-slide:my-2 compact-slide:pt-0" />
 

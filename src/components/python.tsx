@@ -32,7 +32,7 @@ export default function Python() {
             animate={isActive ? "show" : "hidden"}
           transition={{ staggerChildren: 0.12 }}
         >
-          <motion.div className="flex w-full max-w-4xl flex-col rounded-lg bg-[#282c34] pb-6 text-sm sm:pb-8 sm:text-lg lg:max-w-5xl lg:text-3xl" variants={preview} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+          <motion.div className="flex w-full max-w-4xl flex-col rounded-lg bg-[#282c34] pb-6 text-sm sm:pb-8 sm:text-lg lg:max-w-5xl lg:text-3xl" variants={preview} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
             <CodeWindowDots />
 
             <code className="flex flex-col px-4 text-white sm:px-6 lg:px-8">

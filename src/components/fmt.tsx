@@ -61,7 +61,7 @@ export default function Fmt() {
             animate={isActive || reducedMotion ? "show" : "hidden"}
             transition={{ staggerChildren: 0.12 }}
         >
-            <motion.div className="w-full min-w-0 max-w-4xl xl:max-w-5xl max-lg:order-last compact-slide:order-none" variants={preview} transition={{ duration: 0.5, ease }}>
+            <motion.div className="w-full min-w-0 max-w-4xl xl:max-w-5xl max-lg:order-last compact-slide:order-none" variants={preview} transition={{ duration: 0.24, ease }}>
                 <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">{exampleLabel}</h2>
                     <code className="rounded-lg px-4 py-1.5 text-center text-sm sm:min-w-14 sm:text-lg compact-slide:min-w-0 compact-slide:px-2 compact-slide:text-xs bg-[#086a70] text-teal-100">
