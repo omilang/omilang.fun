@@ -6,7 +6,7 @@ import CodeWindowDots from "./code-window-dots";
 import { ChevronDown, Copy } from "lucide-react";
 import { Button } from "./ui/button";
 import SlideSection from "./slider/slide-section";
-import { motion } from "motion/react";
+import { motion, useAnimationControls } from "motion/react";
 import { useState, useEffect, useContext, useRef } from "react";
 import { SliderContext } from "./slider/slider-context";
 import { links } from "@/config/links";
@@ -35,6 +35,8 @@ const timing = terminalTiming("omi run request.omi");
 
 export default function Main() {
   const { currentSlide } = useContext(SliderContext);
+  const isActive = currentSlide === 0;
+  const terminalAnimation = useAnimationControls();
   
   const [hasScrolled, setHasScrolled] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -45,6 +47,13 @@ export default function Main() {
   
   const [showScroll, setShowScroll] = useState(false);
   const listenerAddedRef = useRef(false);
+
+  useEffect(() => {
+    if (isActive) {
+      terminalAnimation.set("hidden");
+      void terminalAnimation.start("show");
+    }
+  }, [isActive, terminalAnimation]);
 
   useEffect(() => {
     if (hasScrolled) {
@@ -165,7 +174,7 @@ export default function Main() {
                 <motion.code
                     className="my-auto flex flex-col px-4 text-white md:px-8 compact-slide:px-3"
                     initial="hidden"
-                    animate={currentSlide === 0 ? "show" : "hidden"}
+                    animate={terminalAnimation}
                 >
                     <TerminalCommand timing={timing}>
                         <span>{"{"}</span>

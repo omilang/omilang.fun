@@ -30,8 +30,8 @@ const preview = {
 };
 
 const build = terminalTiming("omi build main.omi -o mytool");
-const linux = terminalTiming("./mytool", build.run + 0.2);
-const windows = terminalTiming(".\\mytool.exe", linux.run + 0.35);
+const linux = terminalTiming("./mytool", { start: build.run + 0.08 });
+const windows = terminalTiming(".\\mytool.exe", { start: linux.run + 0.18 });
 
 export default function Builder() {
   const { currentSlide } = useContext(SliderContext);

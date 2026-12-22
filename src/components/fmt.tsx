@@ -32,7 +32,7 @@ const heading = {
 };
 
 const timing = terminalTiming(`omi fmt ${exampleFile}`);
-const formatDuration = 0.4;
+const formatDuration = 0.2;
 
 function Space({ count = 1 }: { count?: number }) {
   return (

@@ -22,11 +22,11 @@ export default function TerminalCommand({
   const columns = prompt.length + command.length + 5;
   const reveal = (delay: number) => reducedMotion ? undefined : {
     hidden: { opacity: 0, transition: { duration: 0 } },
-    show: { opacity: 1, transition: { delay, duration: 0.16 } },
+    show: { opacity: 1, transition: { delay, duration: 0.1 } },
   };
 
   return (
-    <motion.span className="block @container" variants={label ? reveal(start - 0.2) : undefined}>
+    <motion.span className="block @container" variants={label ? reveal(Math.max(0, start - 0.1)) : undefined}>
       <span
         className="flex items-center whitespace-pre"
         style={{ fontSize: `min(1em, ${100 / (columns * 0.61)}cqw)` }}
@@ -38,7 +38,7 @@ export default function TerminalCommand({
             hidden: { width: "0ch", transition: { duration: 0 } },
             show: {
               width: `${command.length}ch`,
-              transition: { delay: start, duration, ease: steps(command.length) },
+              transition: { delay: start, duration, ease: steps(command.length, "start") },
             },
           }}
         >
@@ -78,7 +78,7 @@ export default function TerminalCommand({
         {label && <span className="ml-auto text-[0.85em] text-white/80">{label}</span>}
       </span>
       {Children.map(children, (line, index) => (
-        <motion.span className="block" variants={reveal(run + outputDelay + index * 0.14)}>
+        <motion.span className="block" variants={reveal(run + outputDelay + index * 0.07)}>
           {line}
         </motion.span>
       ))}
