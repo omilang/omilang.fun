@@ -121,9 +121,9 @@ export default function Fmt() {
                     <span>Fmt</span>
                 </h1>
                 <p className="mt-2 hyphens-none text-lg leading-snug sm:mt-3 sm:text-3xl lg:text-4xl 2xl:text-5xl compact-slide:text-base">
-                    {reducedMotion ? "Omi handles spacing and indentation. Use --check to list unformatted files." : (
+                    {reducedMotion ? "Omi handles spacing and indentation. Use --check to list unformatted files" : (
                         <TypewriterText
-                            text="Omi handles spacing and indentation. Use --check to list unformatted files."
+                            text="Omi handles spacing and indentation. Use --check to list unformatted files"
                             active={isActive}
                         />
                     )}

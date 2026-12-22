@@ -22,6 +22,7 @@ const preview = {
 const build = terminalTiming("omi build main.omi -o mytool");
 const linux = terminalTiming("./mytool", { start: build.run + 0.08 });
 const windows = terminalTiming(".\\mytool.exe", { start: linux.run + 0.18 });
+const description = "Package your Omi program as a standalone executable";
 
 export default function Builder() {
   const { currentSlide } = useContext(SliderContext);
@@ -45,9 +46,9 @@ export default function Builder() {
                     <span>Build</span>
                 </h1>
                 <p className="mt-2 hyphens-none text-lg leading-snug sm:mt-3 sm:text-3xl lg:text-4xl 2xl:text-5xl compact-slide:text-base">
-                    {reducedMotion ? "Planned for Omi 2.0. Build a single executable that runs without installing Omi or Python." : (
+                    {reducedMotion ? description : (
                         <TypewriterText
-                            text="Planned for Omi 2.0. Build a single executable that runs without installing Omi or Python."
+                            text={description}
                             active={isActive}
                         />
                     )}

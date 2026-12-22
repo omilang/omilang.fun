@@ -109,7 +109,7 @@ export default function Typed() {
             </h1>
             <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
               <TypewriterText
-                text="Declare types for variables, function parameters, and return values."
+                text="Declare types for variables, function parameters, and return values"
                 active={isActive}
               />
             </p>

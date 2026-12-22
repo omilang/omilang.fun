@@ -85,7 +85,7 @@ export default function Python() {
                 </h1>
               <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
                     <TypewriterText
-                      text="Import Python modules and call their functions from Omi."
+                      text="Import Python modules and call their functions from Omi"
                       active={isActive}
                     />
                 </p>
