@@ -12,12 +12,24 @@ import { SliderContext } from "./slider/slider-context";
 import { links } from "@/config/links";
 import toast from "react-hot-toast";
 
+const titleStart = "Type, test";
+const titleEnd = "and lint";
+const titleWith = "with";
+const logoAlt = "Omi Logo";
+const description = "I'm writing in Omi, btw";
+const exampleResponseTitle = "deletus aut autem";
+const docsLabel = "Docs";
+const scrollLabel = "Scroll";
+const copySuccess = "Command copied to clipboard!";
+const installExecutable = "pip";
+const installArguments = "install omilang";
+
 const heroItem = {
     hidden: { opacity: 0, y: 24, filter: "blur(4px)" },
     show: { opacity: 1, y: 0, filter: "blur(0px)" },
 };
 
-const cmd = "pip install omilang"
+const cmd = `${installExecutable} ${installArguments}`;
 
 const timing = terminalTiming("omi run request.omi");
 
@@ -83,7 +95,7 @@ export default function Main() {
   const handleCopy = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
         navigator.clipboard.writeText(cmd)
-        toast.success("Command copied to clipboard!", {
+        toast.success(copySuccess, {
             style: {
                 fontSize: "14px",
                 color: "#fff",
@@ -109,33 +121,33 @@ export default function Main() {
             >
                 <motion.h1 className="text-white text-[min(12vw,6.2dvh)] sm:text-5xl lg:text-6xl 2xl:text-8xl leading-snug compact-slide:text-[min(5vw,9dvh)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                     <span className="block">
-                        Type, test
+                        {titleStart}
                     </span>
                     <span>
-                        and lint
+                        {titleEnd}
                     </span>
                     <span className="flex items-center">
-                        <span className="inline">with</span>
-                        <img src={images.LOGO} alt="Omi Logo" className="inline-block align-baseline h-11 md:h-16 ml-3 md:ml-6 compact-slide:ml-3 compact-slide:h-9"/>
+                        <span className="inline">{titleWith}</span>
+                        <img src={images.LOGO} alt={logoAlt} className="inline-block align-baseline h-11 md:h-16 ml-3 md:ml-6 compact-slide:ml-3 compact-slide:h-9"/>
                     </span>
                 </motion.h1>
 
                 <motion.p className="text-[#5AD27A] text-base md:text-2xl 2xl:text-3xl flex items-center mt-3 compact-slide:text-[min(2vw,16px)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
-                    »I'm writing in Omi, btw <img src={images.ICONS.ZEVAET} alt="" className="w-6 md:w-8 h-6 md:h-8 ml-2"/>« 
+                    »{description} <img src={images.ICONS.ZEVAET} alt="" className="w-6 md:w-8 h-6 md:h-8 ml-2"/>«
                 </motion.p>
 
                 <motion.div className="mt-4 lg:mt-8 compact-slide:mt-3" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                   <div className="flex w-full max-w-2xl items-center gap-2 sm:gap-4 compact-slide:gap-2">
                         <div className="bg-[#2d2b55] min-w-0 text-white text-sm md:text-xl compact-slide:text-[min(1.7vw,14px)] compact-slide:p-2 flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
                             <code className="truncate">
-                                <span className="text-[#9effff]">$ pip </span>
-                                install omilang
+                                <span className="text-[#9effff]">$ {installExecutable} </span>
+                                {installArguments}
                             </code>
                             <Copy className="text-[#9effff] hover:scale-110 duration-300 ml-2 md:ml-4 w-4 md:w-5 h-4 md:h-5" onClick={handleCopy}/>
                         </div>
                         <a href={links.DOCS}>
                             <Button variant={"secondary"} className="px-3 text-sm sm:p-4 md:p-6 md:px-8 sm:text-lg compact-slide:p-2 compact-slide:text-sm">
-                                Docs
+                                {docsLabel}
                             </Button>
                         </a>
                     </div>
@@ -172,7 +184,7 @@ export default function Main() {
                         <span className="ml-6 block">
                             <span className="text-[#b1ff96]">"title"</span>
                             <span>: </span>
-                            <span className="text-[#b1ff96]">"deletus aut autem"</span>
+                            <span className="text-[#b1ff96]">"{exampleResponseTitle}"</span>
                             <span>,</span>
                         </span>
                         <span className="ml-6 block">
@@ -195,7 +207,7 @@ export default function Main() {
             transition={{ duration: 0.3 }}
             style={{ pointerEvents: showScroll && !hasScrolled ? 'auto' : 'none' }}
           >
-            <span>Scroll</span>
+            <span>{scrollLabel}</span>
             <ChevronDown/>
           </motion.div>
         </div>

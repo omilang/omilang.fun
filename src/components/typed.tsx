@@ -4,6 +4,9 @@ import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
 
+const title = "typed";
+const description = "Declare types for variables, function parameters, and return values.";
+
 const preview = {
   hidden: { opacity: 0, x: -34, scale: 0.96, rotate: -1.2, filter: "blur(6px)" },
   show: { opacity: 1, x: 0, scale: 1, rotate: 0, filter: "blur(0px)" },
@@ -107,11 +110,11 @@ export default function Typed() {
           <motion.div className="w-full max-w-3xl text-white lg:max-w-5xl lg:text-right" variants={content} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
             <h1 className="rounded-lg bg-[#16191d] px-4 py-4 text-5xl sm:text-7xl lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
               <span className="text-[#ff6892]">: </span>
-              <span className="text-[#a3ffff]">typed</span>
+              <span className="text-[#a3ffff]">{title}</span>
             </h1>
             <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
               <TypewriterText
-                text="Declare types for variables, function parameters, and return values."
+                text={description}
                 active={isActive}
               />
             </p>

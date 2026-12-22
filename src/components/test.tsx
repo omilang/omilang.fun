@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import { images } from "../config/images";
 import TerminalCommand from "./terminal-command";
 import { terminalTiming } from "./terminal-timing";
 import CodeWindowDots from "./code-window-dots";
@@ -6,6 +7,19 @@ import SlideSection from "./slider/slide-section";
 import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
 import TypewriterText from "./slider/typewriter-text";
+
+const title = "Test";
+const description = "Autotests! They also come with Omi and are configured using .test.omi files";
+const exampleLabel = "Example";
+const fileExtension = ".test.omi";
+const terminalLabel = "Terminal";
+const runningTests = "Running tests: /home/script/math.test.omi";
+const suiteLabel = "[SUITE] ";
+const suiteName = "Math";
+const passLabel = "[PASS] ";
+const additionResult = "addition (0.001s)";
+const subtractionResult = "subtraction (0.001s)";
+const summary = "Summary: 2 passed, 0 failed, 0 skipped (0.002s total)";
 
 const heading = {
     hidden: { opacity: 0, y: 26, scale: 0.97, filter: "blur(6px)" },
@@ -34,16 +48,16 @@ export default function Test() {
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
                 <h1 className="rounded-lg flex w-full flex-row items-center gap-3 bg-[#2d2b55] px-4 py-3 text-4xl text-[#FFA448] sm:text-5xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-4xl">
                     <motion.img
-                        src="/icons/test.png"
+                        src={images.ICONS.TEST}
                         alt=""
                         className="h-12 w-12 sm:h-16 sm:w-16 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30 compact-slide:size-12"
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
-                    <span>Test</span>
+                    <span>{title}</span>
                 </h1>
                 <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-2xl lg:text-4xl xl:text-4xl 2xl:text-5xl compact-slide:text-base">
                     <TypewriterText
-                        text="Autotests! They also come with Omi and are configured using .test.omi files"
+                        text={description}
                         active={isActive}
                     />
                 </p>
@@ -51,9 +65,9 @@ export default function Test() {
 
             <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={details} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
-                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Example</h1>
+                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">{exampleLabel}</h1>
                     <code className="min-w-36 w-fit rounded-lg bg-[#b87635] px-4 p-1.5 text-center text-sm text-orange-100 sm:text-lg compact-slide:min-w-0 compact-slide:text-xs">
-                        .test.omi
+                        {fileExtension}
                     </code>
                 </span>
 
@@ -63,7 +77,7 @@ export default function Test() {
                     <code className="px-4 text-white sm:px-6 lg:px-8">
                         <div>
                             <span className="text-[#a3ffff]">suite </span>
-                            <span className="text-[#b1ff96]">"Math"</span>
+                            <span className="text-[#b1ff96]">"{suiteName}"</span>
                         </div>
                         <div className="ml-6">
                             <span className="text-[#a3ffff]">test </span>
@@ -105,24 +119,24 @@ export default function Test() {
                     </code>
 
                     <div className="mt-3 rounded-b-lg bg-black/20 px-4 py-2 text-white sm:px-6 lg:mt-6 lg:px-8 lg:py-4 compact-slide:mt-1 compact-slide:py-1">
-                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">Terminal</p>
+                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">{terminalLabel}</p>
                         <code className="block wrap-anywhere lg:text-[min(1.5rem,2.6dvh)] compact-slide:text-[clamp(11px,3dvh,14px)]">
                             <TerminalCommand timing={timing}>
-                                <span className="text-[#a3ffff]">Running tests: /home/script/math.test.omi</span>
+                                <span className="text-[#a3ffff]">{runningTests}</span>
                                 <span>
-                                    <span className="text-[#a3ffff]">[SUITE] </span>
-                                    <span>Math</span>
+                                    <span className="text-[#a3ffff]">{suiteLabel}</span>
+                                    <span>{suiteName}</span>
                                 </span>
                                 <span className="ml-6 block">
-                                    <span className="text-[#b1ff96]">[PASS] </span>
-                                    <span>addition (0.001s)</span>
+                                    <span className="text-[#b1ff96]">{passLabel}</span>
+                                    <span>{additionResult}</span>
                                 </span>
                                 <span className="ml-6 block">
-                                    <span className="text-[#b1ff96]">[PASS] </span>
-                                    <span>subtraction (0.001s)</span>
+                                    <span className="text-[#b1ff96]">{passLabel}</span>
+                                    <span>{subtractionResult}</span>
                                 </span>
                                 <span className="mt-3 block text-[#b1ff96] lg:mt-6 compact-slide:mt-1">
-                                    Summary: 2 passed, 0 failed, 0 skipped (0.002s total)
+                                    {summary}
                                 </span>
                             </TerminalCommand>
                         </code>
