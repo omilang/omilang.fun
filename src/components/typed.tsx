@@ -45,10 +45,10 @@ function TypedSignature({ active, signature }: { active: boolean; signature: str
       {renderedChars.map((char, index) => {
         const color =
           char === ":"
-            ? "text-[#ff6892]"
+            ? "text-syntax-pink"
             : index >= 5
-              ? "text-[#a3ffff]"
-              : "text-[#b1ff96]";
+              ? "text-syntax-cyan"
+              : "text-syntax-green";
 
         return (
           <span key={`${char}-${index}`} className={color}>
@@ -58,7 +58,7 @@ function TypedSignature({ active, signature }: { active: boolean; signature: str
       })}
       {active ? (
         <motion.span
-          className="h-[1em] w-1 lg:w-2 rounded-lg bg-[#5266e6] inline-block mr-3"
+          className="h-[1em] w-1 lg:w-2 rounded-lg bg-syntax-cursor-blue inline-block mr-3"
           animate={{ opacity: [1, 1, 0, 0] }}
           transition={{
             duration: 1,
@@ -78,14 +78,14 @@ export default function Typed() {
   const isActive = currentSlide === 2;
 
   return (
-    <SlideSection index={2} className="bg-[#6E52C2]">
+    <SlideSection index={2} className="bg-section-typed">
         <motion.div
           className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0"
             initial="hidden"
             animate={isActive ? "show" : "hidden"}
             transition={{ staggerChildren: 0.12 }}
         >
-            <motion.div className="flex w-full max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl flex-col justify-center rounded-lg bg-[#16191d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 text-sm sm:text-lg lg:text-2xl 2xl:text-xl" variants={preview} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div className="flex w-full max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl flex-col justify-center rounded-lg bg-typed-panel px-4 py-6 sm:px-6 sm:py-8 lg:px-8 text-sm sm:text-lg lg:text-2xl 2xl:text-xl" variants={preview} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <code className="flex flex-col text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl 2xl:text-8xl">
                 <div>
                   <span className="text-white/50">55</span>
@@ -103,9 +103,9 @@ export default function Typed() {
           </motion.div>
           
           <motion.div className="w-full max-w-3xl text-white lg:max-w-5xl lg:text-right" variants={content} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
-            <h1 className="rounded-lg bg-[#16191d] px-4 py-4 text-5xl sm:text-7xl lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
-              <span className="text-[#ff6892]">: </span>
-              <span className="text-[#a3ffff]">typed</span>
+            <h1 className="rounded-lg bg-typed-panel px-4 py-4 text-5xl sm:text-7xl lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
+              <span className="text-syntax-pink">: </span>
+              <span className="text-syntax-cyan">typed</span>
             </h1>
             <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
               <TypewriterText

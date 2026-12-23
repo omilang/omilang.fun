@@ -42,7 +42,7 @@ export default function Fmt() {
   const isActive = currentSlide === 5;
 
   return (
-    <SlideSection index={5} className="bg-[#16B1B6]">
+    <SlideSection index={5} className="bg-accent-teal">
         <motion.div
             className="flex h-dvh flex-col items-center justify-center gap-5 px-4 sm:gap-10 sm:px-8 lg:flex-row lg:justify-between lg:px-12 compact-slide:flex-row compact-slide:gap-4 compact-slide:px-4"
             initial={reducedMotion ? false : "hidden"}
@@ -52,42 +52,42 @@ export default function Fmt() {
             <motion.div className="w-full min-w-0 max-w-4xl xl:max-w-5xl max-lg:order-last compact-slide:order-none" variants={preview} transition={{ duration: 0.24, ease }}>
                 <div className="mb-3 flex items-center justify-between gap-2">
                     <h2 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Example</h2>
-                    <code className="rounded-lg px-4 py-1.5 text-center text-sm sm:min-w-14 sm:text-lg compact-slide:min-w-0 compact-slide:px-2 compact-slide:text-xs bg-[#086a70] text-teal-100">
+                    <code className="rounded-lg px-4 py-1.5 text-center text-sm sm:min-w-14 sm:text-lg compact-slide:min-w-0 compact-slide:px-2 compact-slide:text-xs bg-fmt-file-badge text-teal-100">
                         .omi
                     </code>
                 </div>
-                <div className="flex flex-col rounded-lg bg-[#2d2b55] text-sm text-white sm:text-lg lg:text-2xl xl:text-3xl compact-slide:text-[clamp(11px,1.9vw,16px)]">
+                <div className="flex flex-col rounded-lg bg-code-panel text-sm text-white sm:text-lg lg:text-2xl xl:text-3xl compact-slide:text-[clamp(11px,1.9vw,16px)]">
                     <CodeWindowDots className="compact-slide:my-2 compact-slide:px-3 compact-slide:pt-0" />
 
                     <code className="block whitespace-pre px-4 sm:px-6 lg:px-8 compact-slide:px-3">
                         <span className="block">
-                            <span className="text-[#b1ff96]">func </span>
-                            <span className="text-[#a3ffff]">square</span>
+                            <span className="text-syntax-green">func </span>
+                            <span className="text-syntax-cyan">square</span>
                             <span>(</span>
-                            <span className="text-[#a3ffff]">n</span>
+                            <span className="text-syntax-cyan">n</span>
                             <span>:</span>
                             <Space />
-                            <span className="text-[#a3ffff]">int</span>
+                            <span className="text-syntax-cyan">int</span>
                             <span>):</span>
                             <Space />
-                            <span className="text-[#a3ffff]">int</span>
+                            <span className="text-syntax-cyan">int</span>
                         </span>
                         <span className="block">
                             <Space count={4} />
-                            <span className="text-[#b1ff96]">return </span>
-                            <span className="text-[#a3ffff]">n</span>
+                            <span className="text-syntax-green">return </span>
+                            <span className="text-syntax-cyan">n</span>
                             <Space />
                             <span>*</span>
                             <Space />
-                            <span className="text-[#a3ffff]">n</span>
+                            <span className="text-syntax-cyan">n</span>
                         </span>
-                        <span className="block text-[#b1ff96]">end</span>
+                        <span className="block text-syntax-green">end</span>
                         <span className="block">
-                            <span className="text-[#a3ffff]">println</span>
+                            <span className="text-syntax-cyan">println</span>
                             <span>(</span>
-                            <span className="text-[#a3ffff]">square</span>
+                            <span className="text-syntax-cyan">square</span>
                             <span>(</span>
-                            <span className="text-[#ff6892]">5</span>
+                            <span className="text-syntax-pink">5</span>
                             <span>))</span>
                         </span>
                     </code>
@@ -97,13 +97,13 @@ export default function Fmt() {
                         <code className="block whitespace-pre-wrap text-xs sm:text-lg lg:text-xl xl:text-2xl compact-slide:text-[clamp(11px,1.7vw,14px)]">
                             <TerminalCommand timing={timing} outputDelay={formatDuration}>
                                 <span>
-                                    <span className="text-[#b1ff96]">Formatted: </span>
+                                    <span className="text-syntax-green">Formatted: </span>
                                     <span>main.omi</span>
                                 </span>
                                 <span className="block whitespace-normal sm:text-[0.9em]">
-                                    Summary: <span className="whitespace-nowrap text-[#b1ff96]">1 formatted</span>,{" "}
-                                    <span className="whitespace-nowrap text-[#a3ffff]">0 unchanged</span>,{" "}
-                                    <span className="whitespace-nowrap text-[#b1ff96]">0 failed</span>
+                                    Summary: <span className="whitespace-nowrap text-syntax-green">1 formatted</span>,{" "}
+                                    <span className="whitespace-nowrap text-syntax-cyan">0 unchanged</span>,{" "}
+                                    <span className="whitespace-nowrap text-syntax-green">0 failed</span>
                                 </span>
                             </TerminalCommand>
                         </code>
@@ -112,7 +112,7 @@ export default function Fmt() {
             </motion.div>
 
             <motion.div className="w-full min-w-0 max-w-3xl lg:max-w-4xl lg:text-right compact-slide:text-right" variants={heading} transition={{ duration: 0.44, ease }}>
-                <h1 className="flex items-center gap-3 rounded-lg bg-[#2d2b55] px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-[#16B1B6] lg:justify-end compact-slide:justify-end">
+                <h1 className="flex items-center gap-3 rounded-lg bg-code-panel px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-accent-teal lg:justify-end compact-slide:justify-end">
                     <img
                         src={images.ICONS.FMT}
                         alt=""

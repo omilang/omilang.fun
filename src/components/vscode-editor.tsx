@@ -67,7 +67,7 @@ function Suggestions({ kind, selected, detail, prefix = "" }: Menu) {
   const Icon = kind === "directive" ? SquareDashed : Box;
   return (
     <motion.div
-      className="absolute top-[calc(100%+0.25cqw)] w-[57cqw] rounded-[0.9cqw] border border-[#474f5e] bg-[#252931] p-[0.34cqw] shadow-lg"
+      className="absolute top-[calc(100%+0.25cqw)] w-[57cqw] rounded-[0.9cqw] border border-editor-menu-border bg-editor-menu p-[0.34cqw] shadow-lg"
       style={{ left: kind === "system" ? "12ch" : 0 }}
       initial={{ opacity: 0, y: -3 }}
       animate={{ opacity: 1, y: 0 }}
@@ -75,19 +75,19 @@ function Suggestions({ kind, selected, detail, prefix = "" }: Menu) {
     >
       <div className="relative text-[2.57cqw] leading-none">
         <div
-          className="absolute inset-x-0 top-0 h-[3.92cqw] rounded-[0.5cqw] bg-[#364e74] transition-transform duration-150 ease-out"
+          className="absolute inset-x-0 top-0 h-[3.92cqw] rounded-[0.5cqw] bg-editor-menu-selection transition-transform duration-150 ease-out"
           style={{ transform: `translateY(${selected * 100}%)` }}
         />
         {suggestions[kind].filter(name => name.includes(prefix)).map((name, i) => {
           const start = name.indexOf(prefix);
           const chosen = i === selected;
           return (
-            <div key={name} className={`relative flex h-[3.92cqw] items-center gap-[1cqw] px-[1cqw] transition-colors ${chosen ? "text-white" : "text-[#ccd2e0]"}`}>
-              <Icon className={`size-[2.46cqw] ${chosen ? "text-[#bfddff]" : "text-[#c69af6]"}`} />
+            <div key={name} className={`relative flex h-[3.92cqw] items-center gap-[1cqw] px-[1cqw] transition-colors ${chosen ? "text-white" : "text-editor-menu-foreground"}`}>
+              <Icon className={`size-[2.46cqw] ${chosen ? "text-editor-menu-selected-icon" : "text-editor-menu-icon"}`} />
               <span>
-                {name.slice(0, start)}<b className="text-[#96d4ff]">{prefix}</b>{name.slice(start + prefix.length)}
+                {name.slice(0, start)}<b className="text-editor-menu-match">{prefix}</b>{name.slice(start + prefix.length)}
               </span>
-              {chosen && <span className="ml-auto text-[2cqw] text-[#c7d8f1]">{detail}</span>}
+              {chosen && <span className="ml-auto text-[2cqw] text-editor-menu-detail">{detail}</span>}
             </div>
           );
         })}
@@ -103,18 +103,18 @@ function CodeLine({ source }: { source: string }) {
   return tokens.map((token, i) => {
     if (token === '"') inString = !inString;
     if (token.startsWith("[")) {
-      return <span key={i} className="bg-[#375984] text-white outline outline-[#78a1d6]">{token.slice(1, -1)}</span>;
+      return <span key={i} className="bg-editor-placeholder text-white outline outline-editor-placeholder-outline">{token.slice(1, -1)}</span>;
     }
-    let color;
-    if (inString || token === '"') color = "#a7db8b";
-    else if (token.startsWith("@") || token === "as") color = "#d698f9";
-    else if (token === "println" || token === "cwd") color = "#79c3ff";
+    let colorClass;
+    if (inString || token === '"') colorClass = "text-editor-string";
+    else if (token.startsWith("@") || token === "as") colorClass = "text-editor-keyword";
+    else if (token === "println" || token === "cwd") colorClass = "text-editor-function";
     else if (token === "(" || token === ")") {
       const inner = tokens[i - 1] === "cwd" || tokens[i - 1] === "(";
-      color = inner ? "#df9dff" : "#ffcf74";
+      colorClass = inner ? "text-editor-inner-parenthesis" : "text-editor-parenthesis";
     }
-    else if (token.match(/^\w/)) color = line.startsWith("@") ? "#ffcb84" : "#ff8895";
-    return <span key={i} style={{ color }}>{token}</span>;
+    else if (token.match(/^\w/)) colorClass = line.startsWith("@") ? "text-editor-import-alias" : "text-editor-identifier";
+    return <span key={i} className={colorClass}>{token}</span>;
   });
 }
 
@@ -133,19 +133,19 @@ export default function VSCodeEditor() {
 
   return (
     <div role="img" aria-label="OMI autocomplete in main.omi inserts @import, println and sys.cwd()" className="@container w-full">
-      <div className="aspect-[896/406] overflow-hidden rounded-[1.55cqw] bg-[#1b1e24] font-sans text-[2.1cqw] text-[#c5cbd6]">
-        <div className="flex h-[5.9cqw] items-center bg-[#15171c] pr-[2.45cqw]">
-          <div className="mr-auto flex h-full items-center gap-[1cqw] border-t-[0.24cqw] border-[#a68aff] bg-[#242831] px-[2cqw] text-[#8ce3a7]">
+      <div className="aspect-[896/406] overflow-hidden rounded-[1.55cqw] bg-editor-panel font-sans text-[2.1cqw] text-editor-foreground">
+        <div className="flex h-[5.9cqw] items-center bg-editor-tab-bar pr-[2.45cqw]">
+          <div className="mr-auto flex h-full items-center gap-[1cqw] border-t-[0.24cqw] border-editor-tab-indicator bg-editor-active-tab px-[2cqw] text-editor-file-status">
             <img className="size-[2.35cqw]" src={images.ICON} alt="" />
             main.omi <span className="ml-[0.45cqw] text-[0.87em]">U</span>
-            <span className="grid size-[2cqw] place-items-center text-[#dce1ea]">
+            <span className="grid size-[2cqw] place-items-center text-editor-tab-icon">
               {frame.text === "|" ? <X className="size-full"/> : <span className="size-[1.35cqw] rounded-full bg-current"/>}
             </span>
           </div>
           <Columns2 className="mr-[2cqw] size-[2.5cqw]"/>
           <Ellipsis className="size-[2.8cqw]"/>
         </div>
-        <div className="flex h-[4.65cqw] items-center gap-[1cqw] pl-[2cqw] text-[2.02cqw] text-[#b1b8c5]">
+        <div className="flex h-[4.65cqw] items-center gap-[1cqw] pl-[2cqw] text-[2.02cqw] text-editor-breadcrumb">
           <img className="size-[2.2cqw]" src={images.ICON} alt="" />main.omi
         </div>
         {frame.text.split("\n").map((source, i) => {
@@ -153,12 +153,12 @@ export default function VSCodeEditor() {
           const current = column >= 0;
           return (
             <div className="flex h-[4.08cqw] font-mono text-[2.9cqw] leading-[4.08cqw] whitespace-pre" key={i}>
-              <span className={`w-[9.6cqw] pr-[3.1cqw] text-right ${current ? "text-[#d6dbe8]" : "text-[#7e899e]"}`}>{i + 1}</span>
-              <div className={`relative flex-1 ${current ? "bg-[#282e39]" : ""}`}>
+              <span className={`w-[9.6cqw] pr-[3.1cqw] text-right ${current ? "text-editor-active-line-number" : "text-editor-line-number"}`}>{i + 1}</span>
+              <div className={`relative flex-1 ${current ? "bg-editor-active-line" : ""}`}>
                 <CodeLine source={source} />
                 {current && (
                   <motion.span
-                    className="absolute top-[0.3cqw] h-[3.46cqw] w-[0.28cqw] bg-[#a5cdff] motion-safe:transition-[left] motion-safe:duration-[45ms]"
+                    className="absolute top-[0.3cqw] h-[3.46cqw] w-[0.28cqw] bg-editor-caret motion-safe:transition-[left] motion-safe:duration-[45ms]"
                     style={{ left: `${column}ch` }}
                     animate={finished && !reducedMotion ? { opacity: [1, 1, 0, 0, 1] } : undefined}
                     transition={{ duration: 1, times: [0, 0.43, 0.5, 0.93, 1], repeat: Infinity }}

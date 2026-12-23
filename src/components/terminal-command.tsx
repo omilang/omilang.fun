@@ -31,7 +31,7 @@ export default function TerminalCommand({
         className="flex items-center whitespace-pre"
         style={{ fontSize: `min(1em, ${100 / (columns * 0.61)}cqw)` }}
       >
-        <span className="text-[#a3ffff]">{prompt}</span>
+        <span className="text-syntax-cyan">{prompt}</span>
         <motion.span
           className="overflow-clip"
           variants={reducedMotion ? undefined : {
@@ -43,7 +43,7 @@ export default function TerminalCommand({
           }}
         >
           {command.split(/(^omi|-o)/).map((part, index) => (
-            <span key={index} className={part === "omi" ? "text-[#a3ffff]" : part === "-o" ? "text-[#ff6892]" : undefined}>
+            <span key={index} className={part === "omi" ? "text-syntax-cyan" : part === "-o" ? "text-syntax-pink" : undefined}>
               {part}
             </span>
           ))}
@@ -52,7 +52,7 @@ export default function TerminalCommand({
           <>
             <motion.span
               aria-hidden="true"
-              className="h-[1em] w-0.5 bg-[#a3ffff]"
+              className="h-[1em] w-0.5 bg-syntax-cyan"
               variants={{
                 hidden: { opacity: 1 },
                 show: { opacity: 0, transition: { delay: enter, duration: 0.05 } },
@@ -60,7 +60,7 @@ export default function TerminalCommand({
             />
             <motion.span
               aria-hidden="true"
-              className="ml-2 rounded border border-white/40 bg-white/10 px-1 text-[#a3ffff]"
+              className="ml-2 rounded border border-white/40 bg-white/10 px-1 text-syntax-cyan"
               variants={{
                 hidden: { opacity: 0 },
                 show: {

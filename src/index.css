@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 
+@config "../tailwind.config.ts";
+
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
@@ -15,7 +17,7 @@ html {
 }
 
 body {
-    background-color: #271B4C;
+    @apply bg-site-background;
     font-family: KronaOne;
 }
 
@@ -63,6 +65,9 @@ body {
 }
 
 :root {
+    --toast-foreground: theme(colors.white);
+    --toast-background: theme(colors.code-panel);
+    --toast-accent: theme(colors.syntax-light-cyan);
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);

@@ -93,19 +93,19 @@ export default function Main() {
         toast.success("Command copied to clipboard!", {
             style: {
                 fontSize: "14px",
-                color: "#fff",
-                background: "#2d2b55",
+                color: "var(--toast-foreground)",
+                background: "var(--toast-background)",
             },
             iconTheme: {
-                primary: '#2d2b55',
-                secondary: '#9effff',
+                primary: "var(--toast-background)",
+                secondary: "var(--toast-accent)",
             },
         });
     }
   }
 
   return (
-    <SlideSection index={0} className="bg-[#271B4C]" animateOnMount>
+    <SlideSection index={0} className="bg-site-background" animateOnMount>
         <Header/>
           <div className="flex h-dvh flex-col items-start justify-center gap-5 px-4 pt-24 pb-14 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12 lg:pt-10 lg:pb-0 compact-slide:flex-row compact-slide:items-center compact-slide:gap-4 compact-slide:px-4 compact-slide:pt-24 compact-slide:pb-12">
             <motion.section
@@ -127,18 +127,18 @@ export default function Main() {
                     </span>
                 </motion.h1>
 
-                <motion.p className="text-[#5AD27A] text-base md:text-2xl 2xl:text-3xl flex items-center mt-3 compact-slide:text-[min(2vw,16px)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
+                <motion.p className="text-accent-green text-base md:text-2xl 2xl:text-3xl flex items-center mt-3 compact-slide:text-[min(2vw,16px)]" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                     »I'm writing in Omi, btw <img src={images.ICONS.ZEVAET} alt="" className="w-6 md:w-8 h-6 md:h-8 ml-2"/>«
                 </motion.p>
 
                 <motion.div className="mt-4 lg:mt-8 compact-slide:mt-3" variants={heroItem} transition={{ duration: 0.45, ease: "easeOut" }}>
                   <div className="flex w-full max-w-2xl items-center gap-2 sm:gap-4 compact-slide:gap-2">
-                        <div className="bg-[#2d2b55] min-w-0 text-white text-sm md:text-xl compact-slide:text-[min(1.7vw,14px)] compact-slide:p-2 flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
+                        <div className="bg-code-panel min-w-0 text-white text-sm md:text-xl compact-slide:text-[min(1.7vw,14px)] compact-slide:p-2 flex items-center justify-between p-2 md:p-3 px-3 md:px-4 rounded-lg max-w-96 w-full">
                             <code className="truncate">
-                                <span className="text-[#9effff]">$ pip </span>
+                                <span className="text-syntax-light-cyan">$ pip </span>
                                 install omilang
                             </code>
-                            <Copy className="text-[#9effff] hover:scale-110 duration-300 ml-2 md:ml-4 w-4 md:w-5 h-4 md:h-5" onClick={handleCopy}/>
+                            <Copy className="text-syntax-light-cyan hover:scale-110 duration-300 ml-2 md:ml-4 w-4 md:w-5 h-4 md:h-5" onClick={handleCopy}/>
                         </div>
                         <a href={links.DOCS}>
                             <Button variant={"secondary"} className="px-3 text-sm sm:p-4 md:p-6 md:px-8 sm:text-lg compact-slide:p-2 compact-slide:text-sm">
@@ -150,7 +150,7 @@ export default function Main() {
             </motion.section>
 
             <motion.div
-                className="flex min-h-52 w-full min-w-0 max-w-200 flex-col rounded-lg bg-[#2d2b55] pb-5 text-sm md:min-h-80 md:text-xl lg:min-h-92 lg:text-2xl 2xl:min-h-100 2xl:text-3xl compact-slide:min-h-0 compact-slide:text-[min(2vw,4dvh)] compact-slide:pb-3"
+                className="flex min-h-52 w-full min-w-0 max-w-200 flex-col rounded-lg bg-code-panel pb-5 text-sm md:min-h-80 md:text-xl lg:min-h-92 lg:text-2xl 2xl:min-h-100 2xl:text-3xl compact-slide:min-h-0 compact-slide:text-[min(2vw,4dvh)] compact-slide:pb-3"
                 initial={{ opacity: 0, x: 24, scale: 0.99, filter: "blur(6px)" }}
                 animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
@@ -165,25 +165,25 @@ export default function Main() {
                     <TerminalCommand timing={timing}>
                         <span>{"{"}</span>
                         <span className="ml-6 block">
-                            <span className="text-[#b1ff96]">"userId"</span>
+                            <span className="text-syntax-green">"userId"</span>
                             <span>: </span>
-                            <span className="text-[#ff6892]">1</span>
+                            <span className="text-syntax-pink">1</span>
                             <span>,</span>
                         </span>
                         <span className="ml-6 block">
-                            <span className="text-[#b1ff96]">"id"</span>
+                            <span className="text-syntax-green">"id"</span>
                             <span>: </span>
-                            <span className="text-[#ff6892]">1</span>
+                            <span className="text-syntax-pink">1</span>
                             <span>,</span>
                         </span>
                         <span className="ml-6 block">
-                            <span className="text-[#b1ff96]">"title"</span>
+                            <span className="text-syntax-green">"title"</span>
                             <span>: </span>
-                            <span className="text-[#b1ff96]">"deletus aut autem"</span>
+                            <span className="text-syntax-green">"deletus aut autem"</span>
                             <span>,</span>
                         </span>
                         <span className="ml-6 block">
-                            <span className="text-[#b1ff96]">"completed"</span>
+                            <span className="text-syntax-green">"completed"</span>
                             <span>: </span>
                             <span>true</span>
                             <span>,</span>
