@@ -32,11 +32,11 @@ export default function Test() {
             animate={isActive ? "show" : "hidden"}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
-                <h1 className="rounded-lg flex w-full flex-row items-center gap-3 bg-code-panel px-4 py-3 text-4xl text-accent-orange sm:text-5xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-4xl">
+                <h1 className="flex w-full items-center gap-[0.18em] rounded-lg bg-code-panel px-4 py-3 text-4xl text-accent-orange sm:text-5xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-4xl">
                     <motion.img
                         src={images.ICONS.TEST}
                         alt=""
-                        className="h-12 w-12 sm:h-16 sm:w-16 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30 compact-slide:size-12"
+                        className="h-[1.2cap] w-auto shrink-0"
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
                     <span>Test</span>

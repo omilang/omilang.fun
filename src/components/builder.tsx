@@ -37,11 +37,11 @@ export default function Builder() {
             animate={isActive || reducedMotion ? "show" : "hidden"}
         >
             <motion.div className="w-full min-w-0 max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease }}>
-                <h1 className="flex items-center gap-3 rounded-lg bg-code-panel px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-accent-coral">
+                <h1 className="flex items-center gap-[0.18em] rounded-lg bg-code-panel px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-accent-coral">
                     <img
                         src={images.ICONS.BUILD}
                         alt=""
-                        className="size-12 sm:size-24 xl:size-30 2xl:size-40 compact-slide:size-12"
+                        className="h-[1.4cap] w-auto shrink-0"
                     />
                     <span>Build</span>
                 </h1>

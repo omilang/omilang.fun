@@ -32,11 +32,11 @@ export default function Linter() {
             animate={isActive ? "show" : "hidden"}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={intro} transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}>
-                <h1 className="rounded-lg flex flex-row items-center gap-3 bg-code-panel px-4 py-4 text-5xl text-white sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-[min(4.5vw,36px)] compact-slide:py-2">
+                <h1 className="flex items-center gap-[0.18em] rounded-lg bg-code-panel px-4 py-4 text-5xl text-white sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-[min(4.5vw,36px)] compact-slide:py-2">
                     <motion.img
                         src={images.ICONS.CONFIG}
                         alt=""
-                        className="h-16 w-16 sm:h-24 sm:w-24 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30 compact-slide:size-12"
+                        className="h-[1.4cap] w-auto shrink-0"
                         initial={{ rotate: 0 }}
                         animate={isActive ? { rotate: 180 } : { rotate: 0 }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

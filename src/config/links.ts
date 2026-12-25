@@ -8,6 +8,6 @@ export const links = {
     },
     GITHUB_REPOS_API: "https://api.github.com/repos",
     DOCS: "https://github.com/omilang/docs",
-    QUALSU: "https://qual.su",
+    QUALSU: "https://qualsu.ru",
     EXTENSION: "https://github.com/omilang/vscode-extension/releases",
 }

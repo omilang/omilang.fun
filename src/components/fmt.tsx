@@ -112,11 +112,11 @@ export default function Fmt() {
             </motion.div>
 
             <motion.div className="w-full min-w-0 max-w-3xl lg:max-w-4xl lg:text-right compact-slide:text-right" variants={heading} transition={{ duration: 0.44, ease }}>
-                <h1 className="flex items-center gap-3 rounded-lg bg-code-panel px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-accent-teal lg:justify-end compact-slide:justify-end">
+                <h1 className="flex items-center gap-[0.18em] rounded-lg bg-code-panel px-4 py-3 text-4xl sm:text-7xl lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:py-2 compact-slide:text-4xl text-accent-teal lg:justify-end compact-slide:justify-end">
                     <img
                         src={images.ICONS.FMT}
                         alt=""
-                        className="size-12 sm:size-24 xl:size-30 2xl:size-40 compact-slide:size-12"
+                        className="h-[1.2cap] w-auto shrink-0"
                     />
                     <span>Fmt</span>
                 </h1>
