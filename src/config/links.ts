@@ -7,7 +7,7 @@ export const links = {
         },
     },
     GITHUB_REPOS_API: "https://api.github.com/repos",
-    DOCS: "https://github.com/omilang/docs",
+    DOCS: "https://docs.omilang.fun",
     QUALSU: "https://qualsu.ru",
     EXTENSION: "https://github.com/omilang/vscode-extension/releases",
 }
