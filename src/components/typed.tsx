@@ -14,9 +14,7 @@ const content = {
   show: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" },
 };
 
-const signature = "func<int>";
-
-function TypedSignature({ active }: { active: boolean }) {
+function TypedSignature({ active, signature }: { active: boolean; signature: string }) {
   const [visibleLength, setVisibleLength] = useState(0);
 
   useEffect(() => {
@@ -35,22 +33,22 @@ function TypedSignature({ active }: { active: boolean }) {
     }, visibleLength === 0 ? 140 : 85);
 
     return () => window.clearTimeout(timeout);
-  }, [active, visibleLength]);
+  }, [active, signature, visibleLength]);
 
   const renderedChars = useMemo(
     () => signature.slice(0, visibleLength).split(""),
-    [visibleLength],
+    [signature, visibleLength],
   );
 
   return (
-    <span className="inline-flex items-end gap-0.5">
+    <span className="inline-flex items-end gap-0.5 whitespace-pre">
       {renderedChars.map((char, index) => {
         const color =
-          char === "<" || char === ">"
-            ? "text-[#ff6892]"
-            : (char === "i" || char === "n" || char === "t") && index >= 5
-              ? "text-[#a3ffff]"
-              : "text-[#b1ff96]";
+          char === ":"
+            ? "text-syntax-pink"
+            : index >= 5
+              ? "text-syntax-cyan"
+              : "text-syntax-green";
 
         return (
           <span key={`${char}-${index}`} className={color}>
@@ -60,7 +58,7 @@ function TypedSignature({ active }: { active: boolean }) {
       })}
       {active ? (
         <motion.span
-          className="h-[1em] w-1 lg:w-2 bg-[#5266e6] inline-block mr-3"
+          className="h-[1em] w-1 lg:w-2 rounded-lg bg-syntax-cursor-blue inline-block mr-3"
           animate={{ opacity: [1, 1, 0, 0] }}
           transition={{
             duration: 1,
@@ -80,22 +78,22 @@ export default function Typed() {
   const isActive = currentSlide === 2;
 
   return (
-    <SlideSection index={2} className="bg-[#6E52C2]">
+    <SlideSection index={2} className="bg-section-typed">
         <motion.div
           className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0"
             initial="hidden"
             animate={isActive ? "show" : "hidden"}
             transition={{ staggerChildren: 0.12 }}
         >
-            <motion.div className="shadow-[0px_10px_20px_0px_rgba(0,0,0,0.5)] flex w-full max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl flex-col justify-center rounded-2xl bg-[#16191d] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 text-sm sm:text-lg lg:text-2xl 2xl:text-xl" variants={preview} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div className="flex w-full max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl flex-col justify-center rounded-lg bg-typed-panel px-4 py-6 sm:px-6 sm:py-8 lg:px-8 text-sm sm:text-lg lg:text-2xl 2xl:text-xl" variants={preview} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <code className="flex flex-col text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl 2xl:text-8xl">
                 <div>
                   <span className="text-white/50">55</span>
                 </div>
-                <div className="bg-white/15 inline-flex">
+                <div className="rounded-lg bg-white/15 inline-flex">
                   <span className="text-white/50 mr-8 sm:mr-6 2xl:mr-12">56</span>
                   <span>
-                    <TypedSignature active={isActive} />
+                    <TypedSignature active={isActive} signature="num: int" />
                   </span>
                 </div>
                 <div>
@@ -105,14 +103,13 @@ export default function Typed() {
           </motion.div>
           
           <motion.div className="w-full max-w-3xl text-white lg:max-w-5xl lg:text-right" variants={content} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
-            <h1 className="bg-[#16191d] px-4 py-4 text-5xl sm:text-7xl lg:px-0 lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
-              <span className="text-[#ff6892]">{"<"}</span>
-              <span className="text-[#a3ffff]">typed</span>
-              <span className="text-[#ff6892]">{">"}</span>
+            <h1 className="rounded-lg bg-typed-panel px-4 py-4 text-5xl sm:text-7xl lg:py-6 lg:text-8xl xl:text-[6rem] 2xl:text-[8rem]">
+              <span className="text-syntax-pink">: </span>
+              <span className="text-syntax-cyan">typed</span>
             </h1>
             <p className="mt-3 text-xl leading-snug sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
               <TypewriterText
-                text="To avoid unnecessary overriding, you always specify the value type"
+                text="Declare types for variables, function parameters, and return values"
                 active={isActive}
               />
             </p>

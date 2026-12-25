@@ -1,4 +1,8 @@
 import { useContext } from "react";
+import { images } from "../config/images";
+import TerminalCommand from "./terminal-command";
+import { terminalTiming } from "./terminal-timing";
+import CodeWindowDots from "./code-window-dots";
 import SlideSection from "./slider/slide-section";
 import { motion } from "motion/react";
 import { SliderContext } from "./slider/slider-context";
@@ -14,29 +18,30 @@ const details = {
     show: { opacity: 1, x: 0, y: 0, rotate: 0, filter: "blur(0px)" },
 };
 
+const timing = terminalTiming("omi test math.test.omi");
+
 export default function Test() {
   const { currentSlide } = useContext(SliderContext);
-  const isActive = currentSlide === 5;
+  const isActive = currentSlide === 4;
 
   return (
-    <SlideSection index={5} className="bg-[#FFA448]">
+    <SlideSection index={4} className="bg-accent-orange">
         <motion.div
-            className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-10 sm:px-8 sm:py-16 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0"
+            className="box-border flex h-dvh flex-col items-center justify-center gap-5 px-4 py-6 sm:gap-6 sm:px-8 lg:gap-10 lg:flex-row lg:items-center lg:justify-between lg:px-12 lg:py-0 compact-slide:flex-row compact-slide:gap-4 compact-slide:px-4"
             initial="hidden"
             animate={isActive ? "show" : "hidden"}
-            transition={{ staggerChildren: 0.13 }}
         >
             <motion.div className="w-full max-w-3xl lg:max-w-4xl" variants={heading} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
-                <h1 className="flex w-full flex-row items-center gap-3 bg-[#2d2b55] px-4 py-3 text-4xl text-[#FFA448] sm:text-7xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem]">
+                <h1 className="flex w-full items-center gap-[0.18em] rounded-lg bg-code-panel px-4 py-3 text-4xl text-accent-orange sm:text-5xl lg:px-4 lg:py-6 lg:text-6xl xl:text-[5rem] 2xl:text-[8rem] compact-slide:text-4xl">
                     <motion.img
-                        src="/icons/test.png"
+                        src={images.ICONS.TEST}
                         alt=""
-                        className="h-12 w-12 sm:h-24 sm:w-24 lg:h-24 lg:w-24 2xl:w-40 2xl:h-40 xl:w-30 xl:h-30"
+                        className="h-[1.2cap] w-auto shrink-0"
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     />
                     <span>Test</span>
                 </h1>
-                <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-3xl lg:text-4xl xl:text-4xl 2xl:text-5xl">
+                <p className="mt-2 text-lg leading-snug sm:mt-3 sm:text-2xl lg:text-4xl xl:text-4xl 2xl:text-5xl compact-slide:text-base">
                     <TypewriterText
                         text="Autotests! They also come with Omi and are configured using .test.omi files"
                         active={isActive}
@@ -44,99 +49,87 @@ export default function Test() {
                 </p>
             </motion.div>
 
-                <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={details} transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}>
+            <motion.div className="w-full max-w-4xl xl:max-w-5xl" variants={details} transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}>
                 <span className="mb-3 flex gap-2 flex-row justify-between">
-                    <h1 className="text-2xl font-bold sm:text-4xl">Example</h1>
-                    <code className="min-w-36 w-fit rounded-3xl border-2 border-[#99612a] bg-[#b87635] px-4 p-1.5 text-center text-sm text-orange-100 sm:text-lg">
-                        <TypewriterText text=".test.omi" active={isActive} />
+                    <h1 className="text-2xl font-bold sm:text-4xl compact-slide:text-xl">Example</h1>
+                    <code className="min-w-36 w-fit rounded-lg bg-accent-orange-medium px-4 p-1.5 text-center text-sm text-orange-100 sm:text-lg compact-slide:min-w-0 compact-slide:text-xs">
+                        .test.omi
                     </code>
                 </span>
 
-                <div className="shadow-[0px_10px_20px_0px_rgba(0,0,0,0.5)] flex max-h-[60dvh] w-full flex-col justify-center overflow-y-auto rounded-2xl bg-[#2d2b55] px-4 py-5 text-xs sm:max-h-none sm:overflow-visible sm:px-6 sm:py-8 sm:text-lg lg:px-8 lg:text-3xl">
-                    <div className="mb-6 flex gap-3">
-                        <span className="bg-red-400 rounded-full w-5 h-5 inline-block"/>
-                        <span className="bg-yellow-400 rounded-full w-5 h-5 inline-block"/>
-                        <span className="bg-green-400 rounded-full w-5 h-5 inline-block"/>
-                    </div>
+                <div className="flex w-full flex-col rounded-lg bg-code-panel text-xs sm:text-base sm:leading-tight lg:text-[min(1.875rem,3.2dvh)] compact-slide:text-[clamp(11px,3dvh,16px)]">
+                    <CodeWindowDots className="compact-slide:my-1 compact-slide:pt-0" />
 
-                    <code className="text-white">
+                    <code className="px-4 text-white sm:px-6 lg:px-8">
                         <div>
-                            <span className="text-[#a3ffff]">suite </span>
-                            <span className="text-[#b1ff96]">"Math"</span>
-                            <span>:</span>
+                            <span className="text-syntax-cyan">suite </span>
+                            <span className="text-syntax-green">"Math"</span>
                         </div>
                         <div className="ml-6">
-                            <span className="text-[#a3ffff]">test </span>
-                            <span className="text-[#b1ff96]">"addition"</span>
-                            <span>:</span>
+                            <span className="text-syntax-cyan">test </span>
+                            <span className="text-syntax-green">"addition"</span>
                         </div>
                         <div className="ml-12">
-                            <span className="text-[#a3ffff]">expect </span>
+                            <span className="text-syntax-cyan">expect </span>
                             <span>(</span>
-                            <span className="text-[#ff6892]">1 </span>
+                            <span className="text-syntax-pink">1 </span>
                             <span>+ </span>
-                            <span className="text-[#ff6892]">1</span>
+                            <span className="text-syntax-pink">1</span>
                             <span>) </span>
                             <span>== </span>
-                            <span className="text-[#ff6892]">2</span>
+                            <span className="text-syntax-pink">2</span>
                         </div>
                         <div className="ml-6">
-                            <span className="text-[#a3ffff]">end</span>
+                            <span className="text-syntax-cyan">end</span>
                         </div>
                         <div className="ml-6">
-                            <span className="text-[#a3ffff]">test </span>
-                            <span className="text-[#b1ff96]">"subtraction"</span>
-                            <span>:</span>
+                            <span className="text-syntax-cyan">test </span>
+                            <span className="text-syntax-green">"subtraction"</span>
                         </div>
                         <div className="ml-12">
-                            <span className="text-[#a3ffff]">expect</span>
+                            <span className="text-syntax-cyan">expect</span>
                             <span>(</span>
-                            <span className="text-[#ff6892]">5 </span>
+                            <span className="text-syntax-pink">5 </span>
                             <span>- </span>
-                            <span className="text-[#ff6892]">3</span>
+                            <span className="text-syntax-pink">3</span>
                             <span>) </span>
                             <span>== </span>
-                            <span className="text-[#ff6892]">2</span>
+                            <span className="text-syntax-pink">2</span>
                         </div>
                         <div className="ml-6">
-                            <span className="text-[#a3ffff]">end</span>
+                            <span className="text-syntax-cyan">end</span>
                         </div>
                         <div className="">
-                            <span className="text-[#a3ffff]">end</span>
+                            <span className="text-syntax-cyan">end</span>
                         </div>
                     </code>
 
-                    <div className="mt-4 rounded-xl bg-black/20 p-2 text-white sm:mt-6">
-                        <p className="text-sm sm:text-xl">Terminal</p>
-                        <hr className="my-2"/>
-                        <code className="text-xs sm:text-lg lg:text-2xl">
-                            <div>
-                                <span className="text-[#a3ffff]">$ omi </span>
-                                <span>test math.omi </span>
-                            </div>
-                            <div>
-                                <span className="text-[#a3ffff]">Running tests: /home/script/math.test.omi</span>
-                            </div>
-                            <div>
-                                <span className="text-[#a3ffff]">[SUITE] </span>
-                                <span>Math</span>
-                            </div>
-                            <div className="ml-6">
-                                <span className="text-[#b1ff96]">[PASS] </span>
-                                <span>addition (0.001s)</span>
-                            </div>
-                            <div className="ml-6">
-                                <span className="text-[#b1ff96]">[PASS] </span>
-                                <span>subtraction (0.001s)</span>
-                            </div>
-                            <div className="mt-6">
-                                <span className="text-[#b1ff96]">Summary: 2 passed, 0 failed, 0 skipped (0.002s total)</span>
-                            </div>
+                    <div className="mt-3 rounded-b-lg bg-black/20 px-4 py-2 text-white sm:px-6 lg:mt-6 lg:px-8 lg:py-4 compact-slide:mt-1 compact-slide:py-1">
+                        <p className="mb-2 text-sm sm:text-xl compact-slide:mb-1 compact-slide:text-sm">Terminal</p>
+                        <code className="block wrap-anywhere lg:text-[min(1.5rem,2.6dvh)] compact-slide:text-[clamp(11px,3dvh,14px)]">
+                            <TerminalCommand timing={timing}>
+                                <span className="text-syntax-cyan">Running tests: /home/script/math.test.omi</span>
+                                <span>
+                                    <span className="text-syntax-cyan">[SUITE] </span>
+                                    <span>Math</span>
+                                </span>
+                                <span className="ml-6 block">
+                                    <span className="text-syntax-green">[PASS] </span>
+                                    <span>addition (0.001s)</span>
+                                </span>
+                                <span className="ml-6 block">
+                                    <span className="text-syntax-green">[PASS] </span>
+                                    <span>subtraction (0.001s)</span>
+                                </span>
+                                <span className="mt-3 block text-syntax-green lg:mt-6 compact-slide:mt-1">
+                                    Summary: 2 passed, 0 failed, 0 skipped (0.002s total)
+                                </span>
+                            </TerminalCommand>
                         </code>
                     </div>
                 </div>
-                </motion.div>
-                </motion.div>
+            </motion.div>
+        </motion.div>
     </SlideSection>
   )
 }

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="896" height="406" viewBox="0 0 896 406">
+  <title>Omi autocomplete in VS Code</title>
+  <defs>
+    <g id="omi">
+      <path d="M8 0H16V8A8 8 0 1 1 8 0Z" fill="none" stroke="#996cff" stroke-width="3"/>
+      <circle cx="8" cy="8" r="2.6" fill="#68da8b"/>
+    </g>
+    <g id="method" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M0 -10L10 -6V6L0 10L-10 6V-6Z M-10 -6L0 -2L10 -6M0 -2V6"/>
+    </g>
+    <g id="field" fill="none" stroke="#cdd1d9" stroke-width="1.8">
+      <rect x="-8" y="-8" width="16" height="16" rx="3"/>
+      <path d="M-4 -2H4M-4 2H4"/>
+    </g>
+  </defs>
+  <rect width="896" height="406" rx="14" fill="#1d2025"/>
+  <path d="M0 54V14Q0 0 14 0H882Q896 0 896 14V54Z" fill="#181a1f"/>
+  <path d="M0 54V14Q0 0 14 0H184V54Z" fill="#282c34"/>
+  <path d="M0 54H184" stroke="#a78bfa" stroke-width="2"/>
+  <use xlink:href="#omi" x="22" y="19"/>
+  <g font-family="system-ui, sans-serif" font-size="19">
+    <text x="50" y="34" fill="#78d8a0">test.omi</text>
+    <text x="133" y="34" fill="#78d8a0" font-size="16">U</text>
+    <circle cx="162" cy="27" r="6" fill="#d7dbe3"/>
+    <use xlink:href="#omi" x="25" y="68"/>
+    <text x="53" y="83" fill="#b6bbc5">test.omi</text>
+  </g>
+  <g fill="#c1c6d0">
+    <path d="M801 19H819V35H801ZM810 19V35" stroke="#c1c6d0" stroke-width="1.8" fill="none"/>
+    <circle cx="842" cy="27" r="2"/><circle cx="850" cy="27" r="2"/><circle cx="858" cy="27" r="2"/>
+  </g>
+  <rect x="104" y="155" width="792" height="32" fill="#30343e"/>
+  <g font-family="Consolas, 'Liberation Mono', monospace" font-size="22">
+    <g text-anchor="end" fill="#81899b">
+      <text x="66" y="115">1</text>
+      <text x="66" y="147">2</text>
+      <text x="66" y="179" fill="#dce0ea">3</text>
+    </g>
+    <text x="104" y="115" fill="#d58bea">@import <tspan fill="#a5d77e">"omi:system"</tspan> as <tspan fill="#f3bf72">sys</tspan></text>
+    <text x="104" y="179" fill="#73bcff">print<tspan fill="#ffb562">(</tspan><tspan fill="#ff808b">sys</tspan><tspan fill="#dae0ee">.</tspan><tspan x="239" fill="#ffb562">)</tspan></text>
+    <rect x="236" y="156" width="2.5" height="30" fill="#96bfff"/>
+    <g transform="translate(237 189)">
+      <rect x="2" y="4" width="580" height="200" rx="9" fill="#101216" opacity=".55"/>
+      <rect width="580" height="200" rx="8" fill="#24272e" stroke="#404650"/>
+      <rect x="3" y="2" width="574" height="28" rx="5" fill="#37445b"/>
+      <g color="#bd91ec">
+        <use xlink:href="#method" x="21" y="16" color="#9dceff"/>
+        <use xlink:href="#method" x="21" y="44"/>
+        <use xlink:href="#method" x="21" y="72"/>
+        <use xlink:href="#method" x="21" y="100"/>
+        <use xlink:href="#field" x="21" y="128"/>
+        <use xlink:href="#method" x="21" y="156"/>
+        <use xlink:href="#field" x="21" y="184"/>
+      </g>
+      <g fill="#c5cad6" font-size="21">
+        <text x="42" y="23" fill="white">cwd</text>
+        <text x="42" y="51">env</text>
+        <text x="42" y="79">exec</text>
+        <text x="42" y="107">exit</text>
+        <text x="42" y="135">platform</text>
+        <text x="42" y="163">set_env</text>
+        <text x="42" y="191">username</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -19,6 +19,7 @@ import {
   type ParticlesEffectProps,
 } from '@/components/animate-ui/primitives/effects/particles';
 import { cn } from '@/lib/utils';
+import { links } from '../../../../config/links';
 
 type GithubStarsContextType = {
   stars: number;
@@ -80,7 +81,7 @@ function GithubStars({
     }
 
     const timeout = setTimeout(() => {
-      fetch(`https://api.github.com/repos/${username}/${repo}`)
+      fetch(`${links.GITHUB_REPOS_API}/${username}/${repo}`)
         .then((response) => response.json())
         .then((data) => {
           if (data && typeof data.stargazers_count === 'number') {
